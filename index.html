@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{--fc:Fredoka,Nunito,system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#fff4f7,#1d1219);--card:light-dark(#fff,#2a1a24);--ink:light-dark(#3d1f30,#fcedf3);--mut:light-dark(#8c6a7c,#c9a7b8);--line:light-dark(#f7d9e4,#45293a);--red:light-dark(#d4507f,#a83c64);--redk:light-dark(#b13d68,#82294b);--on:#fff;--gP:light-dark(#c9456b,#f58aa8);--gC:light-dark(#b97a12,#f5c46a);--gF:light-dark(#d9632e,#f7a377);--gV:light-dark(#2f8f5e,#7fd6a5);--gL:light-dark(#3f78c9,#93b8ef);--gG:light-dark(#76862a,#c8d877);--gX:var(--mut);--ok:light-dark(#3a9a69,#7fd6a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,6 +27,25 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gC);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root[data-skin=sport]{--fc:"Barlow Condensed",Barlow,system-ui,sans-serif;--fb:Barlow,system-ui,sans-serif;--bg:light-dark(#eef0f2,#0f1113);--card:light-dark(#fff,#1a1d21);--ink:light-dark(#15181c,#f2f3f5);--mut:light-dark(#5b626b,#9ca3ac);--line:light-dark(#dcdfe3,#2c3137);--red:light-dark(#e03a1f,#f0502f);--redk:light-dark(#b52b14,#c43d22);--band:light-dark(#17191d,#1c2025);--gP:light-dark(#c4321d,#ff7a62);--ok:light-dark(#1f8a4c,#5fd08f)}
+[data-skin=sport] .band{background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.04) 26px 52px),var(--band);border-radius:0;border-bottom:5px solid var(--red)}
+[data-skin=sport] h1,[data-skin=sport] h2,[data-skin=sport] h3{font-weight:700}
+[data-skin=sport] .top b svg{display:none}
+[data-skin=sport] .meal,[data-skin=sport] .card,[data-skin=sport] .wr,[data-skin=sport] .day,[data-skin=sport] .kpis div,[data-skin=sport] .weigh{border-radius:10px;box-shadow:none}
+[data-skin=sport] .btn,[data-skin=sport] .acts button,[data-skin=sport] .seg,[data-skin=sport] .seg button,[data-skin=sport] .opts button,[data-skin=sport] .sugs button,[data-skin=sport] .wq input,[data-skin=sport] .alts button,[data-skin=sport] .stats div,[data-skin=sport] .banner,[data-skin=sport] .wc,[data-skin=sport] .msg,[data-skin=sport] .rvk div{border-radius:6px}
+[data-skin=sport] .seg,[data-skin=sport] .stats div,[data-skin=sport] .banner{background:rgba(255,255,255,.09)}
+[data-skin=sport] .seg button[aria-pressed=true]{background:var(--red);color:#fff}
+[data-skin=sport] .band .weigh{border-color:var(--red)}
+[data-skin=sport] .btn.light{background:var(--red);color:#fff}
+[data-skin=sport] nav.tabs{border-radius:0;box-shadow:none;border-top:3px solid var(--ink)}
+[data-skin=sport] .sheet>div{border-radius:12px 12px 0 0}
+[data-skin=sport] .kc,[data-skin=sport] .stats b,[data-skin=sport] .big,[data-skin=sport] .rvk b{font-weight:700}
+.skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.skins button{min-height:64px;border-radius:14px;border:2px solid var(--line);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.skins button[aria-pressed=true]{border-color:var(--ink)}
+.skins i{width:22px;height:22px;border-radius:50%;flex:none}
 </style>
 </head>
 <body>
@@ -384,7 +403,7 @@ const TPL=t=>tm(t).tpl;
 const sch0=()=>{const sp=sport();return (sp.sch.base||sp.sch[S.profile.season]||sp.sch.season).slice()};
 
 /* ---------- Estado ---------- */
-const DEF={v:1,ts:0,profile:{sex:'m',age:'',height:'',weight:'',target:'',bf:'',goal:'auto',rateL:.7,rateG:.35,adj:0,adapt:false,sport:'football',season:'season',comps:[],gf:false,lf:false,avoid:{}},schedule:['rest','train','rest','train','rest','rest','game'],days:{},weights:[],have:{},agent:{wday:1,auto:false,pref:false,prefFrom:'',order:{},factor:1,reviews:[],last:''}};
+const DEF={v:1,ts:0,profile:{sex:'m',age:'',height:'',weight:'',target:'',bf:'',goal:'auto',rateL:.7,rateG:.35,adj:0,adapt:false,sport:'football',season:'season',comps:[],gf:false,lf:false,avoid:{},skin:'rosa'},schedule:['rest','train','rest','train','rest','rest','game'],days:{},weights:[],have:{},agent:{wday:1,auto:false,pref:false,prefFrom:'',order:{},factor:1,reviews:[],last:''}};
 const norm=o=>{const x=Object.assign(clone(DEF),clone(o));x.profile=Object.assign(clone(DEF.profile),x.profile||{});x.agent=Object.assign(clone(DEF.agent),x.agent||{});return x};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
@@ -530,9 +549,11 @@ function plateSvg(type){
   out+=`<path d="M${cx} ${cy}L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${PC[g]}" stroke="#fff" stroke-width="2"/>`;
   out+=`<text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="${pc>=45?20:16}" fill="#fff">${pc}%</text><text x="${lx.toFixed(1)}" y="${(ly+13).toFixed(1)}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="600" font-size="11" fill="#fff">${lab}</text>`;
   a=a2});
- return `<svg class="plate" viewBox="0 0 200 200" role="img" aria-label="Plato del día: ${segs.map(s=>s[2]+' '+s[1]+'%').join(', ')}"><ellipse cx="104" cy="108" rx="96" ry="94" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="95" fill="#fff"/><circle cx="100" cy="100" r="84" fill="#fde9f0"/><circle cx="100" cy="100" r="80" fill="none" stroke="#f6cfdc" stroke-width="1"/>${out}<path d="M40 52 A70 70 0 0 1 80 32" stroke="rgba(255,255,255,.5)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+ return `<svg class="plate" viewBox="0 0 200 200" role="img" aria-label="Plato del día: ${segs.map(s=>s[2]+' '+s[1]+'%').join(', ')}"><ellipse cx="104" cy="108" rx="96" ry="94" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="95" fill="#fff"/><circle cx="100" cy="100" r="84" fill="${skin().in}"/><circle cx="100" cy="100" r="80" fill="none" stroke="${skin().ln}" stroke-width="1"/>${out}<path d="M40 52 A70 70 0 0 1 80 32" stroke="rgba(255,255,255,.5)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
 }
-const PC={V:'#4fb07f',C:'#f0a93b',P:'#e0607e'};
+const SKP={rosa:{PC:{V:'#4fb07f',C:'#f0a93b',P:'#e0607e'},in:'#fde9f0',ln:'#f6cfdc',pdf:{R:[212,80,127],I:[61,31,48],F:[255,240,245],L:[246,214,226]}},sport:{PC:{V:'#2e9e5b',C:'#f2a20c',P:'#e03a1f'},in:'#eef0f2',ln:'#d9dde2',pdf:{R:[224,58,31],I:[21,24,28],F:[238,240,242],L:[220,223,227]}}};
+const skin=()=>SKP[S.profile.skin]||SKP.rosa;
+const PC=new Proxy({},{get:(o,k)=>skin().PC[k]});
 function exChips(ex,sc){return Object.keys(ex).map(g=>`<span class="chip c${g}">${fq(rnd(ex[g]*(sc[g]||1),.5))} ${GS[g]}</span>`).join('')}
 function ingLi(x,k,id){const f=FD[x.f];const can=k&&f.g!=='X'&&x.orig!==undefined;
  const inner=`<span class="d c${f.g}"></span><b>${esc(fmtQ(x.q,f.u))}</b><span>${esc(f.n)}${x.adapted?' <em class="subd">· adaptado</em>':x.subd?' <em class="subd">· cambiado</em>':''}${S.profile.gf&&GFCHK.has(x.f)?' <em class="gfc">· compra «sin gluten»</em>':''}</span>${can?'<span class="sw" aria-hidden="true">⇄</span>':'<span></span>'}`;
@@ -653,7 +674,7 @@ function rPerfil(){
  const p=P();
  const f=(id,lab,type,extra='')=>`<label>${lab}<input id="p_${id}" data-pf="${id}" type="${type}" inputmode="decimal" value="${esc(p[id])}" ${extra}></label>`;
  return `<section class="band"><div class="wrap"><div class="top"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Plan nutricional</b><span id="sync"></span></div><div class="dnav"><h1>Tu objetivo<small>Con tus datos, las cantidades del plan se escalan a tu peso y meta</small></h1></div></div></section>
- <div class="wrap">${sportCard()}${dietCard()}<div class="card" style="margin-top:12px"><div class="form">
+ <div class="wrap"><div class="card" style="margin-top:18px"><h3>Estilo de la app</h3><div class="skins" role="group" aria-label="Estilo"><button data-act="skin" data-v="rosa" aria-pressed="${S.profile.skin!=='sport'}" style="background:#fff4f7;color:#3d1f30"><i style="background:#d4507f"></i>Rosa</button><button data-act="skin" data-v="sport" aria-pressed="${S.profile.skin==='sport'}" style="background:#17191d;color:#fff"><i style="background:#e03a1f;border-radius:4px"></i>Deportivo</button></div><p class="small muted" style="margin:8px 0 0">Cada persona elige el suyo; se guarda con tus datos.</p></div>${sportCard()}${dietCard()}<div class="card" style="margin-top:12px"><div class="form">
  <label>Sexo<select id="p_sex" data-pf="sex"><option value="m"${p.sex==='m'?' selected':''}>Hombre</option><option value="f"${p.sex==='f'?' selected':''}>Mujer</option></select></label>
  ${f('age','Edad (años)','number','min="14" max="90"')}${f('height','Altura (cm)','number','min="120" max="230"')}${f('weight','Peso actual (kg)','number','step="0.1"')}${f('target','Peso objetivo (kg)','number','step="0.1"')}
  <label>Objetivo<select id="p_goal" data-pf="goal"><option value="auto"${p.goal==='auto'?' selected':''}>Según peso objetivo</option>${Object.keys(GOALN).map(g=>`<option value="${g}"${p.goal===g?' selected':''}>${GOALN[g]}</option>`).join('')}</select></label>
@@ -679,7 +700,7 @@ function dietCard(){const p=P(),a=p.avoid||{};
  </div>`}
 function sportCard(){const p=P(),sp=sport(),cs=comps(),today=key(new Date());
  const wc=wcPlan();
- return `<div class="card" style="margin-top:18px"><h3>Tu deporte</h3><div class="form" style="margin-top:10px">
+ return `<div class="card" style="margin-top:12px"><h3>Tu deporte</h3><div class="form" style="margin-top:10px">
  <label class="full">Deporte<select id="p_sport" data-act="sport">${Object.entries(SPORTS).map(([k,v])=>`<option value="${k}"${(p.sport||'football')===k?' selected':''}>${v.n}</option>`).join('')}</select></label>
  ${sp.season?`<label>Fase de la temporada<select id="p_season" data-act="season">${Object.entries(SEASONN).map(([k,v])=>`<option value="${k}"${(p.season||'season')===k?' selected':''}>${v}</option>`).join('')}</select></label><button class="btn ghost" data-act="seasonsch" style="align-self:end">Usar su semana tipo</button>`:''}
  </div>
@@ -789,7 +810,7 @@ async function makePdf(){
  const btn=$('#mkpdf');btn.disabled=true;btn.textContent='Generando…';
  try{await loadPdfLibs()}catch(e){btn.disabled=false;btn.textContent='Generar PDF';toast('No se pudo cargar el generador de PDF');return}
  const {jsPDF}=window.jspdf,k0=view.pdfK,m0=fromKey(k0),days=[...Array(7)].map((_,i)=>key(addD(m0,i))),pls=days.map(k=>plan(k));
- const RED=[212,80,127],INK=[61,31,48],range=`${fmtD(m0,{day:'numeric',month:'long'})} - ${fmtD(addD(m0,6),{day:'numeric',month:'long',year:'numeric'})}`;
+ const SP=skin().pdf,RED=SP.R,INK=SP.I,range=`${fmtD(m0,{day:'numeric',month:'long'})} - ${fmtD(addD(m0,6),{day:'numeric',month:'long',year:'numeric'})}`;
  const doc=new jsPDF({orientation:inc.menu?'landscape':'portrait',unit:'mm',format:'a4'});let first=true;
  const title=(t,sub)=>{const w=doc.internal.pageSize.getWidth();doc.setFillColor(...RED);doc.rect(0,0,w,20,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(pt(t),10,12.5);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(pt(sub),w-10,12.5,{align:'right'});doc.setTextColor(...INK)};
  const page=o=>{if(!first)doc.addPage('a4',o);first=false};
@@ -798,19 +819,19 @@ async function makePdf(){
   const head=[[''].concat(days.map((k,i)=>pt(fmtD(fromKey(k),{weekday:'short',day:'numeric'}).replace('.',''))+'\n'+TYPES[pls[i].type]))];
   const body=used.map(id=>[SLOTN[id]].concat(pls.map((pl,i)=>{const r=pl.rows.find(x=>x.slot.id===id);return r?pt(mealName(days[i],r)):'-'})));
   body.push(['kcal'].concat(pls.map(pl=>n0(macOf(nominal(TPL(pl.type)),pl.sc).k))));
-  doc.autoTable({head,body,startY:26,margin:{left:8,right:8},theme:'grid',styles:{fontSize:8.5,cellPadding:2,valign:'middle',lineColor:[246,214,226],textColor:INK},headStyles:{fillColor:INK,textColor:255,fontStyle:'bold',halign:'center'},columnStyles:{0:{fontStyle:'bold',cellWidth:26,fillColor:[255,240,245]}},
+  doc.autoTable({head,body,startY:26,margin:{left:8,right:8},theme:'grid',styles:{fontSize:8.5,cellPadding:2,valign:'middle',lineColor:SP.L,textColor:INK},headStyles:{fillColor:INK,textColor:255,fontStyle:'bold',halign:'center'},columnStyles:{0:{fontStyle:'bold',cellWidth:26,fillColor:SP.F}},
    didParseCell:d=>{if(d.section==='body'&&d.column.index>0){const pl=pls[d.column.index-1],r=pl.rows.find(x=>x.slot.id===used[d.row.index]);if(r&&r.st.s==='done')d.cell.styles.fillColor=[226,245,234];if(r&&r.st.s==='skip')d.cell.styles.textColor=[150,140,132];if(d.row.index===used.length){d.cell.styles.fontStyle='bold';d.cell.styles.halign='center'}}}});
   doc.setFontSize(8);doc.setTextColor(110);doc.text(pt('Verde: comida hecha. Cantidades de cada plato en las páginas siguientes.'),8,doc.lastAutoTable.finalY+6);doc.setTextColor(...INK)}
  if(inc.det){page('portrait');title('Comidas de la semana',range);let y=26;
   days.forEach((k,i)=>{const pl=pls[i],m=macOf(nominal(TPL(pl.type)),pl.sc);
    const body=pl.rows.map(r=>{let txt=r.st.s==='merge'?'Sus raciones pasan a '+(r.to||'otra comida').toLowerCase():itemsTxt(r.it);r.extra.forEach(e=>{txt+='\n+ De '+e.from.toLowerCase()+': '+itemsTxt(e.it)});return [r.slot.n,pt(mealName(k,r)),pt(txt)]});
    doc.autoTable({head:[[{content:pt(fmtD(fromKey(k),{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+'  ·  '+TYPES[pl.type]+'  ·  '+n0(m.k)+' kcal  ·  P '+n0(m.p)+' g  ·  H '+n0(m.c)+' g  ·  G '+n0(m.f)+' g'),colSpan:3}]],body,startY:y,margin:{left:10,right:10},theme:'grid',rowPageBreak:'avoid',
-    styles:{fontSize:8.5,cellPadding:1.8,lineColor:[246,214,226],textColor:INK,valign:'top'},headStyles:{fillColor:RED,textColor:255,fontStyle:'bold'},columnStyles:{0:{cellWidth:26,fontStyle:'bold'},1:{cellWidth:48}}});
+    styles:{fontSize:8.5,cellPadding:1.8,lineColor:SP.L,textColor:INK,valign:'top'},headStyles:{fillColor:RED,textColor:255,fontStyle:'bold'},columnStyles:{0:{cellWidth:26,fontStyle:'bold'},1:{cellWidth:48}}});
    y=doc.lastAutoTable.finalY+5})}
  if(inc.shop){page('portrait');const sd=shopData(m0,view.left),have=S.have[sd.wk]||{};title('Lista de la compra','Semana del '+range);
-  const body=[];shopGroups(sd.acc).forEach(g=>{body.push([{content:pt(g.n),colSpan:3,styles:{fontStyle:'bold',fillColor:[255,240,245],textColor:RED}}]);g.its.forEach(x=>body.push([have[x.id]?'x':'',pt(x.f.n+(x.b.sub?'  ('+x.b.sub+')':'')),pt(x.b.t)]))});
+  const body=[];shopGroups(sd.acc).forEach(g=>{body.push([{content:pt(g.n),colSpan:3,styles:{fontStyle:'bold',fillColor:SP.F,textColor:RED}}]);g.its.forEach(x=>body.push([have[x.id]?'x':'',pt(x.f.n+(x.b.sub?'  ('+x.b.sub+')':'')),pt(x.b.t)]))});
   if(!body.length)body.push([{content:'No hay nada que comprar para esta semana.',colSpan:3}]);
-  doc.autoTable({body,startY:26,margin:{left:10,right:10},theme:'plain',styles:{fontSize:10,cellPadding:{top:2,bottom:2,left:1.5,right:1.5},textColor:INK,lineColor:[246,214,226],lineWidth:{bottom:.2}},columnStyles:{0:{cellWidth:9,textColor:[255,255,255]},2:{halign:'right',fontStyle:'bold',cellWidth:42}},
+  doc.autoTable({body,startY:26,margin:{left:10,right:10},theme:'plain',styles:{fontSize:10,cellPadding:{top:2,bottom:2,left:1.5,right:1.5},textColor:INK,lineColor:SP.L,lineWidth:{bottom:.2}},columnStyles:{0:{cellWidth:9,textColor:[255,255,255]},2:{halign:'right',fontStyle:'bold',cellWidth:42}},
    didDrawCell:d=>{if(d.section==='body'&&d.column.index===0&&d.row.raw.length===3){const c=d.cell,sz=3.6;doc.setDrawColor(...INK);doc.setLineWidth(.3);doc.rect(c.x+2,c.y+(c.height-sz)/2,sz,sz);if(d.row.raw[0]==='x'){doc.line(c.x+2.6,c.y+c.height/2,c.x+3.6,c.y+c.height/2+1.1);doc.line(c.x+3.6,c.y+c.height/2+1.1,c.x+5.2,c.y+c.height/2-1.2)}}}});
   doc.setFontSize(8);doc.setTextColor(110);doc.text(pt(view.left?'Descontado lo que sobró de comidas no hechas la semana anterior. ':'')+pt('Arroz, pasta y quinoa en crudo; carne y pescado en crudo.'),10,doc.lastAutoTable.finalY+6)}
  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const w=doc.internal.pageSize.getWidth(),h=doc.internal.pageSize.getHeight();doc.setFontSize(8);doc.setTextColor(130);doc.text('Plan nutricional',10,h-6);doc.text(i+' / '+n,w-10,h-6,{align:'right'})}
@@ -949,7 +970,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setT
 function render(){
  const app=$('#app'),y=window.scrollY,sameTab=app.dataset.tab===view.tab;
  app.innerHTML=view.tab==='semana'?rSemana():view.tab==='compra'?rCompra():view.tab==='perfil'?rPerfil():view.tab==='guia'?rGuia():view.tab==='coach'?rCoach():rHoy();
- app.dataset.tab=view.tab;
+ app.dataset.tab=view.tab;document.documentElement.dataset.skin=S.profile.skin==='sport'?'sport':'rosa';
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===view.tab?'page':'false'));
  setSync(!!dref);if(view.tab==='perfil')rRes();if(view.tab==='coach')initChat();
  if(sameTab)window.scrollTo(0,y)
@@ -970,6 +991,7 @@ document.addEventListener('click',e=>{
  else if(a==='wk'){view.wk=key(addD(fromKey(view.wk),+d.n));render()}
  else if(a==='shop'){view.shop=d.v;render()}
  else if(a==='wkm'){view.wkm=d.v;render()}
+ else if(a==='skin'){S.profile.skin=d.v;save();render()}
  else if(a==='seasonsch'){S.schedule=(sport().sch[S.profile.season||'season']||sch0()).slice();save();render();toast('Semana tipo actualizada')}
  else if(a==='addcomp'){const dd=$('#c_d').value,nm=$('#c_n').value.trim().slice(0,60),cat=$('#c_cat')?parseFloat(String($('#c_cat').value).replace(',','.')):NaN;if(!/^\d{4}-\d{2}-\d{2}$/.test(dd)){toast('Pon la fecha');return}
   const c={d:dd,n:nm||'Competición'};if(sport().cat&&cat>30&&cat<200){c.cat=cat;c.lr=curW()>cat}S.profile.comps=(S.profile.comps||[]).concat([c]);save();render();toast('Competición añadida')}
