@@ -439,6 +439,9 @@ const PHN={pre:'Precompetición',week:'Semana de competición',comp:'Día de com
 const sport=()=>SPORTS[S.profile.sport]||SPORTS.football;
 const sKeys=()=>Object.keys(sport().t);
 const tm=t=>Object.assign({},TYPEM[t]||TYPEM.train,sport().t[t]||{});
+/* actividad fuera del deporte: los factores de cada día suponen una vida moderadamente activa */
+const JOBO={sed:-.1,mod:0,fis:.15};
+const palOf=t=>+(tm(t).pal+(JOBO[P().job]??0)).toFixed(2);
 const TN0={rest:'Descanso',train:'Entreno',hard:'Carga alta',game:'Partido',comp:'Competición'};
 const tName=t=>(sport().t[t]||{}).n||TN0[t]||t;
 const TYPES=new Proxy({},{get:(o,k)=>typeof k==='string'?tName(k):undefined,ownKeys:()=>sKeys(),getOwnPropertyDescriptor:(o,k)=>sKeys().includes(k)?{enumerable:true,configurable:true,value:tName(k)}:undefined,has:(o,k)=>sKeys().includes(k)});
@@ -505,7 +508,7 @@ function nominal(tpl){const t={P:0,C:0,F:0,V:0,L:0,G:0};SL[tpl].forEach(s=>{for(
 function macOf(ex,sc){let p=0,c=0,f=0;for(const g in ex){const k=ex[g]*(sc?sc[g]:1);p+=k*EXM[g].p;c+=k*EXM[g].c;f+=k*EXM[g].f}return{p,c,f,k:4*p+4*c+9*f}}
 function target(type,fac,k){
  if(!ready())return null;const F0=fac??(+S.agent.factor||1);const ctx=goalCtx(k),M=tm(type);
- const p=P(),w=+p.weight,B=bmr(p),pal=M.pal,g=ctx.g;
+ const p=P(),w=+p.weight,B=bmr(p),pal=palOf(type),g=ctx.g;
  const rate=ctx.rate;
  let E=B*pal*F0+(g==='lose'?-1:g==='gain'?1:0)*rate*w*7700/7+(+p.adj||0);
  const floor=B*(pal-.4);let warn='';
@@ -762,6 +765,7 @@ function rPerfil(){
  <div class="wrap"><div class="card" style="margin-top:18px"><h3>Estilo de la app</h3><div class="skins" role="group" aria-label="Estilo"><button data-act="skin" data-v="rosa" aria-pressed="${S.profile.skin!=='sport'}" style="background:#fff4f7;color:#3d1f30"><i style="background:#d4507f"></i>Rosa</button><button data-act="skin" data-v="sport" aria-pressed="${S.profile.skin==='sport'}" style="background:#17191d;color:#fff"><i style="background:#e03a1f;border-radius:4px"></i>Deportivo</button></div><p class="small muted" style="margin:8px 0 0">Cada persona elige el suyo; se guarda con tus datos.</p></div>${sportCard()}${dietCard()}<div class="card" style="margin-top:12px"><div class="form">
  <label>Sexo<select id="p_sex" data-pf="sex"><option value="m"${p.sex==='m'?' selected':''}>Hombre</option><option value="f"${p.sex==='f'?' selected':''}>Mujer</option></select></label>
  ${f('age','Edad (años)','number','min="14" max="90"')}${f('height','Altura (cm)','number','min="120" max="230"')}${f('weight','Peso actual (kg)','number','step="0.1"')}${f('target','Peso objetivo (kg)','number','step="0.1"')}
+ <label>Día a día, sin contar el deporte<select id="p_job" data-pf="job">${[['sed','Sentado casi todo el día (oficina)'],['mod','De pie o caminando bastante'],['fis','Trabajo físico']].map(([v,l])=>`<option value="${v}"${(p.job||'mod')===v?' selected':''}>${l}</option>`).join('')}</select></label>
  <label>Objetivo<select id="p_goal" data-pf="goal"><option value="auto"${p.goal==='auto'?' selected':''}>Según peso objetivo</option>${Object.keys(GOALN).map(g=>`<option value="${g}"${p.goal===g?' selected':''}>${GOALN[g]}</option>`).join('')}</select></label>
  <label>Ritmo al perder<select id="p_rateL" data-pf="rateL">${[[.5,'Suave · 0,5 %/sem'],[.7,'Recomendado · 0,7 %/sem'],[1,'Rápido · 1 %/sem']].map(([v,l])=>`<option value="${v}"${+p.rateL===v?' selected':''}>${l}</option>`).join('')}</select></label>
  <label>Ritmo al ganar<select id="p_rateG" data-pf="rateG">${[[.25,'Suave · 0,25 %/sem'],[.35,'Recomendado · 0,35 %/sem'],[.5,'Rápido · 0,5 %/sem']].map(([v,l])=>`<option value="${v}"${+p.rateG===v?' selected':''}>${l}</option>`).join('')}</select></label>
@@ -948,7 +952,7 @@ function review(){
  if(pts.length<3||span<10)return{d:t,wait:true,msg:`Necesito al menos 3 pesajes repartidos en 10 días para ajustar el plan (ahora mismo: ${pts.length} en ${span} días).`};
  const xs=pts.map(x=>dayNum(x.d)),ys=pts.map(x=>x.kg),mx=avg(xs),my=avg(ys);let nu=0,de=0;xs.forEach((x,i)=>{nu+=(x-mx)*(ys[i]-my);de+=(x-mx)**2});const sl=nu/de,trendW=my+sl*(dayNum(t)-mx);
  let inS=0,prS=0,n=0,dn=0,sk=0;
- for(let d=fromKey(pts[0].d);key(d)<t;d=addD(d,1)){const k=key(d),pl=plan(k);let m=macOf(nominal(TPL(pl.type)),pl.sc).k;pl.rows.forEach(r=>{if(r.st.s==='skip'){m-=macOf(r.slot.ex,pl.sc).k;sk++}if(r.st.s==='done')dn++});inS+=m;prS+=bmr(p)*tm(pl.type).pal;n++}
+ for(let d=fromKey(pts[0].d);key(d)<t;d=addD(d,1)){const k=key(d),pl=plan(k);let m=macOf(nominal(TPL(pl.type)),pl.sc).k;pl.rows.forEach(r=>{if(r.st.s==='skip'){m-=macOf(r.slot.ex,pl.sc).k;sk++}if(r.st.s==='done')dn++});inS+=m;prS+=bmr(p)*palOf(pl.type);n++}
  if(!n)return{d:t,wait:true,msg:'Aún no hay días suficientes para comparar.'};
  const intake=inS/n,prior=prS/n,obs=intake-sl*7700,fObs=obs/prior,marked=dn+sk,adh=marked?dn/marked:null,f0=+A.factor||1;
  let c=Math.min(1,span/21)*Math.min(1,pts.length/7);if(adh!==null&&adh<.75)c*=.5;
