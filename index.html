@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{--fc:Fredoka,Nunito,system-ui,sans-serif;--fb:Nunito,system-ui,sans-serif;color-scheme:light dark;--bg:light-dark(#fff4f7,#1d1219);--card:light-dark(#fff,#2a1a24);--ink:light-dark(#3d1f30,#fcedf3);--mut:light-dark(#8c6a7c,#c9a7b8);--line:light-dark(#f7d9e4,#45293a);--red:light-dark(#d4507f,#a83c64);--redk:light-dark(#b13d68,#82294b);--on:#fff;--gP:light-dark(#c9456b,#f58aa8);--gC:light-dark(#b97a12,#f5c46a);--gF:light-dark(#d9632e,#f7a377);--gV:light-dark(#2f8f5e,#7fd6a5);--gL:light-dark(#3f78c9,#93b8ef);--gG:light-dark(#76862a,#c8d877);--gX:var(--mut);--ok:light-dark(#3a9a69,#7fd6a5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,23 +29,64 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-:root[data-skin=sport]{--fc:"Barlow Condensed",Barlow,system-ui,sans-serif;--fb:Barlow,system-ui,sans-serif;--bg:light-dark(#eef0f2,#0f1113);--card:light-dark(#fff,#1a1d21);--ink:light-dark(#15181c,#f2f3f5);--mut:light-dark(#5b626b,#9ca3ac);--line:light-dark(#dcdfe3,#2c3137);--red:light-dark(#e03a1f,#f0502f);--redk:light-dark(#b52b14,#c43d22);--band:light-dark(#17191d,#1c2025);--gP:light-dark(#c4321d,#ff7a62);--ok:light-dark(#1f8a4c,#5fd08f)}
-[data-skin=sport] .band{background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,255,255,.04) 26px 52px),var(--band);border-radius:0;border-bottom:5px solid var(--red)}
+:root[data-skin=sport]{--fc:"Barlow Condensed",Barlow,system-ui,sans-serif;--fb:Barlow,system-ui,sans-serif;--bg:light-dark(#eceef1,#0e1012);--card:light-dark(#fff,#181b1f);--ink:light-dark(#14171b,#f2f3f5);--mut:light-dark(#5a616a,#9aa1aa);--line:light-dark(#d9dde2,#2a2f35);--red:light-dark(#e03a1f,#f0502f);--redk:light-dark(#b52b14,#c43d22);--band:light-dark(#15181c,#16191d);--gP:light-dark(#c4321d,#ff7a62);--ok:light-dark(#1f8a4c,#5fd08f)}
+[data-skin=sport] body{font-variant-numeric:tabular-nums}
+[data-skin=sport] .band{position:relative;border-radius:0;padding-bottom:34px;background:radial-gradient(circle at 104% 30%,transparent 0 118px,rgba(255,255,255,.06) 119px 121px,transparent 122px),linear-gradient(90deg,transparent calc(100% - 2px),rgba(255,255,255,.07) calc(100% - 2px)) 0 0/58px 100%,linear-gradient(178deg,transparent calc(100% - 14px),var(--red) calc(100% - 13px)),var(--band)}
 [data-skin=sport] h1,[data-skin=sport] h2,[data-skin=sport] h3{font-weight:700}
+[data-skin=sport] .dnav h1,[data-skin=sport] .kc,[data-skin=sport] .meal h3,[data-skin=sport] .sec,[data-skin=sport] .sheet h2,[data-skin=sport] .costh b{font-style:italic}
+[data-skin=sport] .dnav h1{font-size:clamp(38px,10.5vw,56px);line-height:.98}
+[data-skin=sport] .dnav small{font-style:normal}
+[data-skin=sport] .top b{font-style:italic;font-size:21px}
 [data-skin=sport] .top b svg{display:none}
-[data-skin=sport] .meal,[data-skin=sport] .card,[data-skin=sport] .wr,[data-skin=sport] .day,[data-skin=sport] .kpis div,[data-skin=sport] .weigh{border-radius:10px;box-shadow:none}
-[data-skin=sport] .btn,[data-skin=sport] .acts button,[data-skin=sport] .seg,[data-skin=sport] .seg button,[data-skin=sport] .opts button,[data-skin=sport] .sugs button,[data-skin=sport] .wq input,[data-skin=sport] .alts button,[data-skin=sport] .stats div,[data-skin=sport] .banner,[data-skin=sport] .wc,[data-skin=sport] .msg,[data-skin=sport] .rvk div{border-radius:6px}
-[data-skin=sport] .seg,[data-skin=sport] .stats div,[data-skin=sport] .banner{background:rgba(255,255,255,.09)}
-[data-skin=sport] .seg button[aria-pressed=true]{background:var(--red);color:#fff}
-[data-skin=sport] .band .weigh{border-color:var(--red)}
+[data-skin=sport] .top b::before{content:"";width:9px;height:18px;background:var(--red);transform:skewX(-16deg);margin-right:4px}
+[data-skin=sport] .kc{font-size:clamp(52px,14vw,72px);line-height:.95}
+[data-skin=sport] .kc span{font-style:normal}
+[data-skin=sport] .ib{border-radius:6px;background:rgba(255,255,255,.1)}
+[data-skin=sport] .mac i{height:10px;border-radius:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 11px,transparent 11px 14px)}
+[data-skin=sport] .mac i b{border-radius:0;background:repeating-linear-gradient(90deg,#fff 0 11px,transparent 11px 14px)}
+[data-skin=sport] .mac:nth-of-type(1) i b{background:repeating-linear-gradient(90deg,#ff6a4d 0 11px,transparent 11px 14px)}
+[data-skin=sport] .mac:nth-of-type(2) i b{background:repeating-linear-gradient(90deg,#f6b23a 0 11px,transparent 11px 14px)}
+[data-skin=sport] .meal,[data-skin=sport] .card,[data-skin=sport] .wr,[data-skin=sport] .day,[data-skin=sport] .kpis div,[data-skin=sport] .weigh{border-radius:4px;box-shadow:none}
+[data-skin=sport] .meal,[data-skin=sport] .card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+[data-skin=sport] .meal h3{font-size:27px}
+[data-skin=sport] .meal h3 small{font-style:normal}
+[data-skin=sport] .sec{display:flex;align-items:center;gap:10px}
+[data-skin=sport] .sec::before{content:"";width:10px;height:.9em;background:var(--red);transform:skewX(-16deg);flex:none}
+[data-skin=sport] .btn,[data-skin=sport] .acts button,[data-skin=sport] .seg,[data-skin=sport] .seg button,[data-skin=sport] .opts button,[data-skin=sport] .sugs button,[data-skin=sport] .wq input,[data-skin=sport] .alts button,[data-skin=sport] .stats div,[data-skin=sport] .banner,[data-skin=sport] .wc,[data-skin=sport] .msg,[data-skin=sport] .rvk div,[data-skin=sport] .chip,[data-skin=sport] .badge{border-radius:4px}
+[data-skin=sport] .seg,[data-skin=sport] .stats div,[data-skin=sport] .banner{background:rgba(255,255,255,.08)}
+[data-skin=sport] .seg{padding:4px 8px}
+[data-skin=sport] .seg button{position:relative;isolation:isolate;font-weight:700}
+[data-skin=sport] .seg button[aria-pressed=true]{background:none;color:#fff}
+[data-skin=sport] .seg button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:skewX(-14deg);border-radius:3px}
+[data-skin=sport] .band .weigh{border:0;box-shadow:inset 4px 0 0 var(--red)}
 [data-skin=sport] .btn.light{background:var(--red);color:#fff}
-[data-skin=sport] nav.tabs{border-radius:0;box-shadow:none;border-top:3px solid var(--ink)}
-[data-skin=sport] .sheet>div{border-radius:12px 12px 0 0}
+[data-skin=sport] .btn{font-weight:700}
+[data-skin=sport] .opts button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+[data-skin=sport] .acts .on-done{background:var(--ok)}
+[data-skin=sport] nav.tabs{border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+[data-skin=sport] nav.tabs a{position:relative}
+[data-skin=sport] nav.tabs a[aria-current=page]{color:var(--ink)}
+[data-skin=sport] nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:-1px;left:24%;right:24%;height:4px;background:var(--red);transform:skewX(-20deg)}
+[data-skin=sport] nav.tabs a[aria-current=page] svg{stroke:var(--red)}
+[data-skin=sport] .sheet>div{border-radius:6px 6px 0 0}
 [data-skin=sport] .kc,[data-skin=sport] .stats b,[data-skin=sport] .big,[data-skin=sport] .rvk b{font-weight:700}
+[data-skin=sport] .crow i{border-radius:0;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 12px)}
+[data-skin=sport] .crow i b{border-radius:0;background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 12px)}
 .skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .skins button{min-height:64px;border-radius:14px;border:2px solid var(--line);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
 .skins button[aria-pressed=true]{border-color:var(--ink)}
 .skins i{width:22px;height:22px;border-radius:50%;flex:none}
+</style>
+<style>
+.cost{margin:14px 0 4px}
+.costh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.costh small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.costh b{font-family:var(--fc);font-size:clamp(28px,8vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.crow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.crow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.crow i b{display:block;height:100%;background:var(--red);border-radius:5px}
+.crow em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -542,6 +583,7 @@ function plan(k){
 
 /* ---------- Render ---------- */
 function plateSvg(type){
+ if(S.profile.skin==='sport')return ringSvg(type);
  const segs=tm(type).plate.map(([g,pc])=>[g,pc,{V:'Verdura',C:'Hidratos',P:'Proteína'}[g]]);let a=-90,out='';const cx=100,cy=100,r=74;
  segs.forEach(([g,pc,lab])=>{const a2=a+pc*3.6,large=pc>50?1:0,rad=x=>x*Math.PI/180;
   const x1=cx+r*Math.cos(rad(a)),y1=cy+r*Math.sin(rad(a)),x2=cx+r*Math.cos(rad(a2)),y2=cy+r*Math.sin(rad(a2));
@@ -550,6 +592,14 @@ function plateSvg(type){
   out+=`<text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="${pc>=45?20:16}" fill="#fff">${pc}%</text><text x="${lx.toFixed(1)}" y="${(ly+13).toFixed(1)}" text-anchor="middle" font-family="Nunito,Arial,sans-serif" font-weight="600" font-size="11" fill="#fff">${lab}</text>`;
   a=a2});
  return `<svg class="plate" viewBox="0 0 200 200" role="img" aria-label="Plato del día: ${segs.map(s=>s[2]+' '+s[1]+'%').join(', ')}"><ellipse cx="104" cy="108" rx="96" ry="94" fill="rgba(0,0,0,.18)"/><circle cx="100" cy="100" r="95" fill="#fff"/><circle cx="100" cy="100" r="84" fill="${skin().in}"/><circle cx="100" cy="100" r="80" fill="none" stroke="${skin().ln}" stroke-width="1"/>${out}<path d="M40 52 A70 70 0 0 1 80 32" stroke="rgba(255,255,255,.5)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+}
+function ringSvg(type){
+ const segs=tm(type).plate.map(([g,pc])=>[g,pc,{V:'Verdura',C:'Hidratos',P:'Proteína'}[g]]),cx=100,cy=100,r=70,gap=3,rad=x=>x*Math.PI/180;let a=-90,out='';
+ segs.forEach(([g,pc,lab])=>{const a1=a+gap/2,a2=a+pc*3.6-gap/2,large=(a2-a1)>180?1:0;
+  const p=t=>[(cx+r*Math.cos(rad(t))).toFixed(1),(cy+r*Math.sin(rad(t))).toFixed(1)];const[x1,y1]=p(a1),[x2,y2]=p(a2);
+  out+=`<path d="M${x1} ${y1}A${r} ${r} 0 ${large} 1 ${x2} ${y2}" fill="none" stroke="${PC[g]}" stroke-width="34"/>`;
+  const m=rad(a+pc*1.8);out+=`<text x="${(cx+r*Math.cos(m)).toFixed(1)}" y="${(cy+r*Math.sin(m)+6).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="700" font-size="${pc>=30?19:16}" fill="#fff">${pc}%</text>`;a+=pc*3.6});
+ return `<svg class="plate" viewBox="0 0 200 200" role="img" aria-label="Plato del día: ${segs.map(s=>s[2]+' '+s[1]+'%').join(', ')}"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="100" cy="100" r="52" fill="rgba(255,255,255,.06)"/>${out}${segs.map((s,i)=>`<rect x="66" y="${80+i*18}" width="9" height="9" fill="${PC[s[0]]}" transform="skewX(-12)" transform-origin="70 ${84+i*18}"/><text x="80" y="${89+i*18}" font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="12.5" fill="#fff">${s[2]}</text>`).join('')}</svg>`
 }
 const SKP={rosa:{PC:{V:'#4fb07f',C:'#f0a93b',P:'#e0607e'},in:'#fde9f0',ln:'#f6cfdc',pdf:{R:[212,80,127],I:[61,31,48],F:[255,240,245],L:[246,214,226]}},sport:{PC:{V:'#2e9e5b',C:'#f2a20c',P:'#e03a1f'},in:'#eef0f2',ln:'#d9dde2',pdf:{R:[224,58,31],I:[21,24,28],F:[238,240,242],L:[220,223,227]}}};
 const skin=()=>SKP[S.profile.skin]||SKP.rosa;
@@ -631,6 +681,21 @@ function agg(dates,acc,sign,filter){
   const add=x=>{const f=FD[x.f];if(!f.a)return;const a=acc[x.f]=acc[x.f]||{q:0,l:0,n:0};if(sign>0){a.q+=f.g==='X'?1:x.q;a.n++}else a.l+=x.q};
   if(r.st.s!=='merge')r.it.forEach(add);if(sign>0)r.extra.forEach(e=>e.it.forEach(add))})})
 }
+/* Precio por unidad de compra (la de FD.bu): € por g, ml o pieza. Mercadona Zaragoza, web, diciembre 2026. Orientativo; ~ = estimado */
+const PR={pollo:.0069,pavo:.0087,ternera:.018,picada:.011,cerdo:.0065,pescado:.0093,salmon:.0195,atun:.0135,huevo:.2375,clara:.0035,jamon:.15,queso:.21,cottage:.00675,whey:.028,
+arroz:.00115,arrozint:.00165,avena:.00163,pasta:.00115,garbanzo:.002,alubia:.00188,lenteja:.00225,quinoa:.0048,panint:.06,panblanco:.07,pan:.35,tortilla:.15,tortarroz:.07,patata:.26,boniato:.84,maiz:.6,masa:1.3,panhamb:.28,miel:.0055,mermelada:.0031,palomitas:.1,isotonica:.00103,carbpolvo:.2,
+fruta:.4,manzana:.36,naranja:.28,mandarina:.2,platano:.4,pera:.4,arandanos:.0075,frutosrojos:.0063,fresas:.0063,melon:.0015,pina:.0025,uvas:.003,
+pure:.0018,gazpacho:.0022,lechuga:.9,tomate:.45,champi:.0066,zanahoria:.08,cebolla:.3,pimiento:.5,rucula:.0125,verduras:.0026,tomatetrit:.00125,brocoli:.0027,espinaca:.003,calabaza:.0016,esparrago:.008,pepino:.45,
+leche:.0009,yogur:.175,aceite:.0037,aguacate:1.1,almendras:.0115,nueces:.012,cacahuetes:.0036,cremacac:.0053,hummus:.0044,chocolate:.12,mantequilla:.009,aceitunas:.02,mayonesa:.0025,
+panSG:.19,panSGp:.95,pastaSG:.0035,avenaSG:.004,tortmaiz:.18,masaSG:2.8,panhambSG:.75,lecheSL:.00108,yogurSL:.25,lecheSLch:.00108,edamame:.006,parmesano:.015,lechechorro:.0009};
+const eur=(x,d=2)=>x.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
+function costOf(acc){const by={};let t=0;for(const id in acc){const f=FD[id];if(!f||!f.bf||PR[id]==null)continue;const v=Math.max(0,acc[id].q-acc[id].l)*f.bf*PR[id];t+=v;by[f.a]=(by[f.a]||0)+v}return{t,by}}
+function costCard(base,acc){
+ const own=costOf(shopData(base,false,true).acc),list=costOf(acc),mx=Math.max(...Object.values(own.by),1);
+ const rows=Object.keys(AIS).filter(a=>own.by[a]>.005).sort((x,y)=>own.by[y]-own.by[x]).map(a=>`<div class="crow"><span>${esc(AIS[a])}</span><i><b style="width:${(own.by[a]/mx*100).toFixed(1)}%"></b></i><em>${eur(own.by[a])}</em></div>`).join('');
+ const diff=Math.abs(list.t-own.t)>.5;
+ return `<div class="card cost"><div class="costh"><div><small>Tu plan, esta semana</small><b>${eur(own.t)}</b></div><div><small>Al mes (×4,33)</small><b>${eur(own.t*4.33,0)}</b></div></div>${rows}${diff?`<p class="small" style="margin:10px 0 0">Lo que hay en esta lista${view.joint&&Object.keys(others).length?' (compra conjunta)':''}: <b>${eur(list.t)}</b></p>`:''}<p class="small muted" style="margin:8px 0 0">Estimación con precios de Mercadona en Zaragoza (web, diciembre 2026). Cuenta lo que se come, no envases enteros: la primera compra sale algo más cara. Sal, especias, café y similares, aparte.</p></div>`
+}
 function shopData(base,left,own){
  const days=[...Array(7)].map((_,i)=>key(addD(base,i))),prev=[...Array(7)].map((_,i)=>key(addD(base,i-7)));
  const acc={};agg(days,acc,1,()=>true);
@@ -666,7 +731,7 @@ function rCompra(){
  ${Object.keys(others).length?`<label class="toggle"><input type="checkbox" data-act="joint"${view.joint?' checked':''}><span>Compra conjunta: sumar lo que necesita ${esc(Object.keys(others).map(i=>names[i]||'la otra persona').join(' y '))} (actualizado ${esc(Object.values(others).map(o=>ago(o.ts)).join(', '))}).</span></label>`:''}<label class="toggle"><input type="checkbox" data-act="left"${view.left?' checked':''}><span>Descontar lo que sobró de la semana anterior: ${nSkip} comida${nSkip===1?'':'s'} marcada${nSkip===1?'':'s'} como no hecha${nSkip===1?'':'s'}.</span></label>
  </div></section><div class="wrap shop">
  <div class="rowb"><button class="btn" data-act="copy">Copiar lista</button>${view.dl?`<button class="btn" data-act="pdf" data-k="${wk}">Descargar PDF</button>`:''}<button class="btn ghost" data-act="clearhave">Desmarcar todo</button></div>
- ${body||'<p class="muted">No hay nada que comprar para esta semana.</p>'}
+ ${body?costCard(base,acc):''}${body||'<p class="muted">No hay nada que comprar para esta semana.</p>'}
  <p class="small muted" style="margin-top:18px">Las cantidades salen de las opciones elegidas en cada día (cámbialas en Día o Semana). Arroz, pasta y quinoa en peso en crudo; carnes y pescados en crudo, como pide el plan. Prioriza fruta y verdura de temporada.</p></div>`
 }
 
