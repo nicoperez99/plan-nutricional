@@ -86,6 +86,7 @@ button{cursor:pointer}
 .crow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crow i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
 .crow i b{display:block;height:100%;background:var(--red);border-radius:5px}
+.cost .toggle{color:var(--ink);margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .crow em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -534,6 +535,11 @@ function fmtQ(q,u){
  if(u==='pizca'||u==='al gusto')return u;
  return fq(q)+' '+(q>1&&PL[u]?PL[u]:u)
 }
+/* Modo ahorro: cambios dentro del mismo grupo de intercambio por la opción más barata */
+const AHS={salmon:'pollo',ternera:'cerdo',frutosrojos:'platano',arandanos:'platano',fresas:'platano',pina:'naranja',uvas:'naranja',esparrago:'espinaca',champi:'verduras',rucula:'lechuga',pepino:'zanahoria',pan:'panint',arrozint:'arroz',quinoa:'arroz',tortarroz:'panint',boniato:'patata',aguacate:'aceite',almendras:'cacahuetes',nueces:'cacahuetes',panSGp:'panSG'};
+const NAMEW={salmon:[/salmón/gi,'pollo'],ternera:[/ternera/gi,'cerdo'],frutosrojos:[/frutos rojos/gi,'plátano'],arandanos:[/arándanos/gi,'plátano'],fresas:[/fresas/gi,'plátano'],aguacate:[/aguacate/gi,'aceite'],tortarroz:[/tortitas de arroz/gi,'tostadas'],boniato:[/boniato/gi,'patata'],quinoa:[/quinoa/gi,'arroz'],champi:[/champiñones/gi,'verduras'],esparrago:[/espárragos/gi,'espinacas'],almendras:[/almendras/gi,'cacahuetes'],nueces:[/nueces/gi,'cacahuetes'],pina:[/piña/gi,'naranja'],uvas:[/uvas/gi,'naranja']};
+function rname(id,n){if(!P().ahorro||!R[id])return n;R[id].i.forEach(([f])=>{const w=NAMEW[f];if(!w)return;const x=adaptIt({f,q:1});if(x&&x.f!==f&&x.f===AHS[f])n=n.replace(w[0],m=>m[0]===m[0].toUpperCase()?w[1][0].toUpperCase()+w[1].slice(1):w[1])});return n}
+const rn=id=>rname(id,R[id].n),rsh=id=>rname(id,SH[id]||R[id].n);
 const GFS={panint:'panSG',panblanco:'panSG',pan:'panSGp',pasta:'pastaSG',avena:'avenaSG',tortilla:'tortmaiz',masa:'masaSG',panhamb:'panhambSG',soja:'tamari'};
 const GFCHK=new Set(['jamon','queso','whey','carbpolvo','chocolate','mayonesa','tortarroz','hummus','isotonica','cottage']);
 const LFS={leche:'lecheSL',yogur:'yogurSL',lechechorro:'lecheSLch'};
@@ -544,7 +550,8 @@ const glut=f=>!!GFS[f];
 const okFood=f=>!(S.profile.gf&&glut(f))&&!(S.profile.lf&&LFS[f])&&lvl(f)!=='no';
 function altFor(f){const g=FD[f].g;for(const c of (AVR[f]||[]))if(okFood(c))return c;if(!FD[f].per)return null;const c=FL.find(r=>r[3]===g&&r[4]>0&&r[0]!==f&&okFood(r[0])&&r[5]===FD[f].a)||FL.find(r=>r[3]===g&&r[4]>0&&r[0]!==f&&okFood(r[0]));return c?c[0]:null}
 function adaptIt(x){let f=x.f,q=x.q,chg=false;const P0=S.profile;const step=to=>{const a=FD[f],b=FD[to];if(a.per&&b.per)q=q/a.per*b.per;f=to;chg=true};
- if(P0.gf&&GFS[f])step(GFS[f]);if(P0.lf&&LFS[f])step(LFS[f]);if(lvl(f)==='no'){const to=altFor(f);if(to)step(to);else return null}
+ const ah=()=>{const to=AHS[f];if(P0.ahorro&&to&&!(P0.gf&&GFS[to]&&!GFS[f])&&lvl(to)!=='no')step(to)};ah();
+ if(P0.gf&&GFS[f])step(GFS[f]);ah();if(P0.lf&&LFS[f])step(LFS[f]);if(lvl(f)==='no'){const to=altFor(f);if(to)step(to);else return null}
  return chg?Object.assign({},x,{f,q:FD[f].g==='X'?q:rnd(q,FD[f].st),subd:true,adapted:true}):x}
 function okRecipe(id,k,slot,i){let poco=false;for(const [f] of R[id].i){const l=lvl(f);if(l==='no')return false;if(l==='poco')poco=true}return !poco||(dayNum(k)+i*3)%7===0}
 function freezeMarked(){for(const k in S.days){const d=S.days[k];if(!d||!d.m)continue;SL[TPL(dayType(k))].forEach((slot,i)=>{const st=d.m[slot.id];if(st&&st.s&&!st.o)st.o=optOf(k,slot,i)})}}
@@ -563,7 +570,8 @@ const ms=(k,id)=>((S.days[k]||{}).m||{})[id]||{};
 function setMs(k,id,patch){const d=S.days[k]=S.days[k]||{};d.m=d.m||{};const m=Object.assign({},d.m[id]||{},patch);for(const x in m)if(m[x]===undefined||m[x]===null)delete m[x];d.m[id]=m;save()}
 const dayType=k=>{const o=S.days[k]&&S.days[k].type;if(o&&sKeys().includes(o))return o;const ph=phase(k);if(ph.id==='comp')return sport().ct;const wd=(fromKey(k).getDay()+6)%7;let t=S.schedule[wd];if(!sKeys().includes(t))t=sch0()[wd];if(ph.id==='week'&&sport().taper){if(ph.days===1&&S.profile.sport==='halt')return 'rest';if(ph.days<=3&&t==='hard')return 'train'}return t};
 const defType=k=>{const wd=(fromKey(k).getDay()+6)%7;const t=S.schedule[wd];return sKeys().includes(t)?t:sch0()[wd]};
-function optOf(k,slot,i){const s=ms(k,slot.id);if(s.o==='q')return 'q';if(s.o&&slot.o.includes(s.o))return s.o;const A=S.agent;if(A.pref&&A.prefFrom&&k>=A.prefFrom){const l=(A.order[slot.t+':'+slot.id]||[]).filter(x=>slot.o.includes(x));if(l.length){const lf=l.filter(x=>okRecipe(x,k,slot,i));const L=lf.length?lf:l;return L[(dayNum(k)+i)%L.length]}}const base=k<NEWD?slot.o.slice(0,slot.o0):slot.o,bf=base.filter(x=>okRecipe(x,k,slot,i)),L=bf.length?bf:base;return L[(dayNum(k)+i)%L.length]}
+function optOf(k,slot,i){const s=ms(k,slot.id);if(s.o==='q')return 'q';if(s.o&&slot.o.includes(s.o))return s.o;const A=S.agent;if(A.pref&&A.prefFrom&&k>=A.prefFrom){const l=(A.order[slot.t+':'+slot.id]||[]).filter(x=>slot.o.includes(x));if(l.length){const lf=l.filter(x=>okRecipe(x,k,slot,i));const L=lf.length?lf:l;return L[(dayNum(k)+i)%L.length]}}const base=k<NEWD?slot.o.slice(0,slot.o0):slot.o,bf=base.filter(x=>okRecipe(x,k,slot,i));let L=bf.length?bf:base;if(P().ahorro&&L.length>2){const c=L.map(x=>[x,recCost(x)]).sort((a,b)=>a[1]-b[1]);L=c.slice(0,Math.max(2,Math.ceil(L.length*.6))).map(x=>x[0]).sort((a,b)=>base.indexOf(a)-base.indexOf(b))}return L[(dayNum(k)+i)%L.length]}
+function recCost(id){let t=0;R[id].i.forEach(([f,q])=>{const x=adaptIt({f,q});if(!x)return;const F=FD[x.f];if(F&&F.bf&&F.g!=='X')t+=x.q*F.bf*pr(x.f)});return t}
 function items(k,slot,i,sc,lr){
  const o=optOf(k,slot,i);if(o==='q')return quick(slot.ex,sc).map((x,ii)=>Object.assign(x,{ii})).map(x=>lr?lrItem(x):x);
  const sub=ms(k,slot.id).sub||{};
@@ -629,8 +637,8 @@ function rHoy(){
  pl.rows.forEach(r=>{
   const s=r.st.s,o=optOf(k,r.slot,r.i),id=r.slot.id;
   const badge=s==='done'?'<span class="badge b-done">Hecha</span>':s==='skip'?'<span class="badge b-skip">No hecha</span>':s==='merge'?'<span class="badge b-merge">Repartida</span>':'';
-  h+=`<article class="meal${s==='merge'?' merged':''}"><header><div><h3>${r.slot.n}<small>${s==='merge'?(r.to?'Sus raciones pasan a '+r.to.toLowerCase():'No hay otra comida donde repartirla'):o==='q'?'Versión rápida, sin cocinar':esc(R[o].n)}</small></h3><div class="chips">${exChips(r.slot.ex,pl.sc)}</div></div>${badge}</header>`;
-  h+=`<div class="opts" role="group" aria-label="Opciones de ${r.slot.n}">${r.slot.o.map(x=>`<button data-act="opt" data-k="${k}" data-id="${id}" data-o="${x}" aria-pressed="${x===o}">${esc(R[x].n)}</button>`).join('')}<button data-act="opt" data-k="${k}" data-id="${id}" data-o="q" aria-pressed="${o==='q'}">Rápida / fuera de casa</button></div>`;
+  h+=`<article class="meal${s==='merge'?' merged':''}"><header><div><h3>${r.slot.n}<small>${s==='merge'?(r.to?'Sus raciones pasan a '+r.to.toLowerCase():'No hay otra comida donde repartirla'):o==='q'?'Versión rápida, sin cocinar':esc(rn(o))}</small></h3><div class="chips">${exChips(r.slot.ex,pl.sc)}</div></div>${badge}</header>`;
+  h+=`<div class="opts" role="group" aria-label="Opciones de ${r.slot.n}">${r.slot.o.map(x=>`<button data-act="opt" data-k="${k}" data-id="${id}" data-o="${x}" aria-pressed="${x===o}">${esc(rn(x))}</button>`).join('')}<button data-act="opt" data-k="${k}" data-id="${id}" data-o="q" aria-pressed="${o==='q'}">Rápida / fuera de casa</button></div>`;
   h+=`<ul class="ing">${r.it.map(x=>ingLi(x,o==='q'?null:k,id)).join('')}</ul>`;
   r.extra.forEach(e=>{h+=`<div class="xtra"><p>Añadido de ${e.from.toLowerCase()}</p><ul class="ing">${e.it.map(x=>ingLi(x)).join('')}</ul></div>`});
   if(o!=='q'&&R[o].t)h+=`<p class="tip">${esc(R[o].t)}</p>`;
@@ -640,7 +648,7 @@ function rHoy(){
  return h
 }
 
-function mealName(k,r){if(r.st.s==='merge')return 'Repartida';const o=optOf(k,r.slot,r.i);return o==='q'?'Rápida / fuera de casa':R[o].n}
+function mealName(k,r){if(r.st.s==='merge')return 'Repartida';const o=optOf(k,r.slot,r.i);return o==='q'?'Rápida / fuera de casa':rn(o)}
 function phaseBanner(pl,t){const ph=pl.ph,c=ph.c,w=t?t.w:curW()||0,nm=c?esc(c.n||'tu competición'):'';let h='';
  if(ph.id==='pre')h=`<b>Precompetición:</b> faltan ${ph.days} días para ${nm}. ${t&&t.wc?esc(wcMsg(t.wc,true)):'Mantén los hidratos en las sesiones fuertes y practica en un entreno las comidas del día de competir.'}`;
  else if(ph.id==='week')h=`<b>Semana de competición:</b> faltan ${ph.days} día${ph.days===1?'':'s'} para ${nm}. No es momento de hacer dieta: baja el volumen de entreno y mantén los hidratos.`;
@@ -657,7 +665,7 @@ function rSemana(){
   pl.rows.forEach(r=>{if(r.st.s==='merge')return;tot++;if(r.st.s==='done')done++;if(r.st.s==='skip')skip++})});
  let body;
  if(view.wkm==='grid'){
-  body=`<div class="wg">${days.map(k=>{const pl=pls[k],d=fromKey(k);return `<a class="wr${k===today?' today':''}" href="#hoy" data-act="goday" data-k="${k}"><div class="wd"><b>${esc(fmtD(d,{weekday:'short'}).replace('.',''))}</b><span>${d.getDate()}</span><i class="ty-${pl.type}">${TYPES[pl.type]}</i></div><div class="wm">${pl.rows.map(r=>{const o=optOf(k,r.slot,r.i);return `<div class="wc ${r.st.s||''}"><small>${SLOTC[r.slot.id]}</small><span>${esc(r.st.s==='merge'?'Repartida':SH[o]||R[o].n)}</span></div>`}).join('')}</div></a>`}).join('')}</div>
+  body=`<div class="wg">${days.map(k=>{const pl=pls[k],d=fromKey(k);return `<a class="wr${k===today?' today':''}" href="#hoy" data-act="goday" data-k="${k}"><div class="wd"><b>${esc(fmtD(d,{weekday:'short'}).replace('.',''))}</b><span>${d.getDate()}</span><i class="ty-${pl.type}">${TYPES[pl.type]}</i></div><div class="wm">${pl.rows.map(r=>{const o=optOf(k,r.slot,r.i);return `<div class="wc ${r.st.s||''}"><small>${SLOTC[r.slot.id]}</small><span>${esc(r.st.s==='merge'?'Repartida':rsh(o))}</span></div>`}).join('')}</div></a>`}).join('')}</div>
   <p class="small muted">Toca un día para ver las cantidades. Verde: hecha · tachada: no hecha. Cambia el tipo de día en Detalle.</p>`;
  }else{
   body=`<div class="wk">${days.map(k=>{const pl=pls[k],m=pl.m;
@@ -688,13 +696,18 @@ fruta:.4,manzana:.36,naranja:.28,mandarina:.2,platano:.4,pera:.4,arandanos:.0075
 pure:.0018,gazpacho:.0022,lechuga:.9,tomate:.45,champi:.0066,zanahoria:.08,cebolla:.3,pimiento:.5,rucula:.0125,verduras:.0026,tomatetrit:.00125,brocoli:.0027,espinaca:.003,calabaza:.0016,esparrago:.008,pepino:.45,
 leche:.0009,yogur:.175,aceite:.0037,aguacate:1.1,almendras:.0115,nueces:.012,cacahuetes:.0036,cremacac:.0053,hummus:.0044,chocolate:.12,mantequilla:.009,aceitunas:.02,mayonesa:.0025,
 panSG:.19,panSGp:.95,pastaSG:.0035,avenaSG:.004,tortmaiz:.18,masaSG:2.8,panhambSG:.75,lecheSL:.00108,yogurSL:.25,lecheSLch:.00108,edamame:.006,parmesano:.015,lechechorro:.0009};
+/* Formatos baratos que asume el modo ahorro */
+const PRA={fruta:.28,verduras:.00175,pollo:.006,cerdo:.0045,jamon:.11,aceite:.0034,tomate:.38,lenteja:.00075,garbanzo:.00095,alubia:.0009,whey:.021};
+const AHT={fruta:'Lo más barato de temporada: naranja o mandarina en malla',verduras:'Menestra o salteado congelado, bolsa de 1 kg',pollo:'Pechuga entera en formato familiar (≈6 €/kg)',cerdo:'Lomo de cerdo en trozo, lo fileteas tú (≈4,50 €/kg)',jamon:'Pechuga de pavo cocida, paquete de 450 g',aceite:'Garrafa de 5 l',tomate:'Malla de 2 kg',lenteja:'Lenteja seca, cocida en tanda (aquí va en peso cocido)',garbanzo:'Garbanzo seco, en remojo y cocido en tanda (peso cocido)',alubia:'Alubia seca, cocida en tanda (peso cocido)',whey:'Bolsa de 2–4 kg online (≈20 €/kg)'};
+const pr=id=>P().ahorro&&PRA[id]!=null?PRA[id]:PR[id];
 const eur=(x,d=2)=>x.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
-function costOf(acc){const by={};let t=0;for(const id in acc){const f=FD[id];if(!f||!f.bf||PR[id]==null)continue;const v=Math.max(0,acc[id].q-acc[id].l)*f.bf*PR[id];t+=v;by[f.a]=(by[f.a]||0)+v}return{t,by}}
+function costOf(acc){const by={};let t=0;for(const id in acc){const f=FD[id];if(!f||!f.bf||pr(id)==null)continue;const v=Math.max(0,acc[id].q-acc[id].l)*f.bf*pr(id);t+=v;by[f.a]=(by[f.a]||0)+v}return{t,by}}
 function costCard(base,acc){
  const own=costOf(shopData(base,false,true).acc),list=costOf(acc),mx=Math.max(...Object.values(own.by),1);
  const rows=Object.keys(AIS).filter(a=>own.by[a]>.005).sort((x,y)=>own.by[y]-own.by[x]).map(a=>`<div class="crow"><span>${esc(AIS[a])}</span><i><b style="width:${(own.by[a]/mx*100).toFixed(1)}%"></b></i><em>${eur(own.by[a])}</em></div>`).join('');
- const diff=Math.abs(list.t-own.t)>.5;
- return `<div class="card cost"><div class="costh"><div><small>Tu plan, esta semana</small><b>${eur(own.t)}</b></div><div><small>Al mes (×4,33)</small><b>${eur(own.t*4.33,0)}</b></div></div>${rows}${diff?`<p class="small" style="margin:10px 0 0">Lo que hay en esta lista${view.joint&&Object.keys(others).length?' (compra conjunta)':''}: <b>${eur(list.t)}</b></p>`:''}<p class="small muted" style="margin:8px 0 0">Estimación con precios de Mercadona en Zaragoza (web, diciembre 2026). Cuenta lo que se come, no envases enteros: la primera compra sale algo más cara. Sal, especias, café y similares, aparte.</p></div>`
+ const diff=Math.abs(list.t-own.t)>.5,p=P(),was=!!p.ahorro;p.ahorro=!was;const alt=costOf(shopData(base,false,true).acc).t;p.ahorro=was;
+ const sw=was?`<label class="toggle ahr"><input type="checkbox" data-act="diet" data-k="ahorro" checked><span><b>Modo ahorro activado.</b> Sin él serían ${eur(alt*4.33,0)} al mes.</span></label>`:`<label class="toggle ahr"><input type="checkbox" data-act="diet" data-k="ahorro"><span><b>Modo ahorro:</b> platos y formatos más baratos con las mismas raciones. Quedaría en ≈ ${eur(alt*4.33,0)} al mes (−${eur((own.t-alt)*4.33,0)}).</span></label>`;
+ return `<div class="card cost"><div class="costh"><div><small>Tu plan, esta semana</small><b>${eur(own.t)}</b></div><div><small>Al mes (×4,33)</small><b>${eur(own.t*4.33,0)}</b></div></div>${rows}${sw}${diff?`<p class="small" style="margin:10px 0 0">Lo que hay en esta lista${view.joint&&Object.keys(others).length?' (compra conjunta)':''}: <b>${eur(list.t)}</b></p>`:''}<p class="small muted" style="margin:8px 0 0">Estimación con precios de Mercadona en Zaragoza (web, diciembre 2026). Cuenta lo que se come, no envases enteros: la primera compra sale algo más cara. Sal, especias, café y similares, aparte.</p></div>`
 }
 function shopData(base,left,own){
  const days=[...Array(7)].map((_,i)=>key(addD(base,i))),prev=[...Array(7)].map((_,i)=>key(addD(base,i-7)));
@@ -716,7 +729,7 @@ function buyTxt(f,a){
  let need=Math.max(0,a.q-a.l)*f.bf;const unit=f.bu;let t;
  if(/^(g|ml)/.test(unit)){need=Math.ceil(need/10)*10;t=need>=1000?n1(need/1000)+(unit.startsWith('g')?' kg':' l')+unit.replace(/^(g|ml)/,''):n0(need)+' '+unit}
  else{need=Math.ceil(need-1e-6);t=need+' '+(need===1?sing(unit):unit)}
- const gs=S.profile.gf&&GFCHK.has(f.id)?'Busca «sin gluten» o la espiga barrada':'';const ls=a.l>0?`ya tienes ≈ ${fmtQ(Math.min(a.l,a.q),f.u)} de comidas no hechas`:'';return{t,need,sub:[gs,ls].filter(Boolean).join(' · ')}
+ const gs=S.profile.gf&&GFCHK.has(f.id)?'Busca «sin gluten» o la espiga barrada':'';const ah=S.profile.ahorro&&AHT[f.id]?AHT[f.id]:'';const ls=a.l>0?`ya tienes ≈ ${fmtQ(Math.min(a.l,a.q),f.u)} de comidas no hechas`:'';return{t,need,sub:[ah,gs,ls].filter(Boolean).join(' · ')}
 }
 function rCompra(){
  const {base,acc,nSkip,wk}=shopList(),have=S.have[wk]||{};
@@ -759,6 +772,8 @@ function dietCard(){const p=P(),a=p.avoid||{};
  <label class="chk"><input type="checkbox" id="p_gf" data-act="diet" data-k="gf"${p.gf?' checked':''}>Celiaquía: todo sin gluten</label>
  ${p.gf?'<p class="small muted" style="margin:0 0 6px">Pan, pasta, avena, tortillas, masa de pizza y salsa de soja pasan a sus versiones sin gluten. Los procesados que pueden llevar gluten (fiambre, queso en lonchas, proteína, tortitas, chocolate, salsas) salen marcados para comprarlos con «sin gluten» o la espiga barrada. En casa: tostadora, tabla y aceite de freír propios.</p>':''}
  <label class="chk"><input type="checkbox" id="p_lf" data-act="diet" data-k="lf"${p.lf?' checked':''}>Sin lactosa</label>
+ <label class="chk"><input type="checkbox" id="p_ah" data-act="diet" data-k="ahorro"${p.ahorro?' checked':''}>Modo ahorro</label>
+ ${p.ahorro?'<p class="small muted" style="margin:0 0 6px">Mismas raciones y macros, pero con los platos más baratos de cada comida y cambios como salmón→pollo, ternera→cerdo, frutos rojos→plátano, aguacate→aceite, frutos secos→cacahuetes o espárragos→espinacas. En la lista te digo qué formato comprar (pechuga familiar, legumbre seca, garrafa de aceite…).</p>':''}
  <p style="margin:12px 0 4px"><b>Lo que no te gusta</b></p><p class="small muted" style="margin:0">“Poco”: te lo propongo como mucho una o dos veces por semana. “Nunca”: lo quito de las opciones y, si un plato lo lleva, lo cambio por un equivalente.</p>
  <div class="form" style="margin-top:8px">${Object.entries(AVC).map(([k,v])=>`<label>${v.n}<select data-act="avoid" data-k="${k}" id="av_${k}"><option value=""${!a[k]?' selected':''}>Me gusta</option><option value="poco"${a[k]==='poco'?' selected':''}>Poco</option><option value="no"${a[k]==='no'?' selected':''}>Nunca</option></select></label>`).join('')}</div>
  ${a.pescado?`<p class="small" style="margin:10px 0 0">El pescado aporta omega‑3: la AESAN recomienda al menos 3 raciones por semana, sobre todo de pescado azul. ${a.pescado==='poco'?'Te propondré platos suaves de vez en cuando (merluza al horno, salmón con quinoa).':'Si no lo vas a tomar, coméntalo con tu dietista por si te conviene otra fuente de omega‑3.'}</p>`:''}
@@ -972,8 +987,8 @@ function rCoach(){
  <div class="stats"><div><b>${S.weights.length?n1(lastW().kg):'–'}</b><span>kg último pesaje</span></div><div><b>${(+A.factor||1)===1?'0':((A.factor>1?'+':'')+Math.round((A.factor-1)*100))} %</b><span>corrección del gasto</span></div><div><b>${A.reviews.filter(r=>!r.wait).length}</b><span>revisiones</span></div></div></div></section>
  <div class="wrap cb">${due?weighCard():''}${rvHtml}
  <div class="card lrn"><h3>Lo que he aprendido de ti</h3>${!recs.length&&!slotTips.length?'<p class="muted small" style="margin:6px 0 0">Marca tus comidas como hechas o no hechas y aquí verás qué platos te funcionan.</p>':''}
-  ${best.length?`<p style="margin:8px 0 0"><b>Lo que mejor cumples</b></p><ul>${best.map(x=>`<li>${esc(R[x.id].n)} · ${pct(x.r)}</li>`).join('')}</ul>`:''}
-  ${worst.length?`<p style="margin:8px 0 0"><b>Lo que más te cuesta</b></p><ul>${worst.map(x=>`<li>${esc(R[x.id].n)} · ${pct(x.r)} hecho</li>`).join('')}</ul>`:''}
+  ${best.length?`<p style="margin:8px 0 0"><b>Lo que mejor cumples</b></p><ul>${best.map(x=>`<li>${esc(rn(x.id))} · ${pct(x.r)}</li>`).join('')}</ul>`:''}
+  ${worst.length?`<p style="margin:8px 0 0"><b>Lo que más te cuesta</b></p><ul>${worst.map(x=>`<li>${esc(rn(x.id))} · ${pct(x.r)} hecho</li>`).join('')}</ul>`:''}
   ${slotTips.map(x=>`<p class="small">${esc(x)}</p>`).join('')}
   <label class="chk"><input type="checkbox" data-act="agpref"${A.pref?' checked':''}>Darme más los platos que mejor cumplo</label></div>
  ${chat}
@@ -999,7 +1014,7 @@ const okDate=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||'')&&Math.abs(dayNum(k)-dayNum(key
 const slotOf=(k,id)=>{const tpl=SL[TPL(dayType(k))];const slot=tpl.find(x=>x.id===id);if(!slot)throw new Error('Ese día no tiene la comida '+id+'. Comidas: '+tpl.map(x=>x.id).join(', '));return slot};
 function chatCtx(){const t=key(new Date()),days=[t,key(addD(new Date(),1))],L={P:'P',C:'H',F:'F',V:'V',L:'L',G:'G'};
  const r0=resumen();delete r0.objetivos_por_dia;r0.ultimos_pesajes=S.weights.slice(-4);
- return{datos:r0,dias:days.map(k=>{const pl=plan(k),m=macOf(nominal(TPL(pl.type)),pl.sc);return{fecha:k,tipo:pl.type+' ('+tName(pl.type)+')',kcal:Math.round(m.k),comidas:pl.rows.map(r=>{const o=optOf(k,r.slot,r.i),ok=r.slot.o.filter(x=>okRecipe(x,k,r.slot,r.i));const c={id:r.slot.id,comida:r.slot.n,raciones:Object.entries(r.slot.ex).map(([g,v])=>fq(rnd(v*(pl.sc[g]||1),.5))+L[g]).join(' '),plato:o==='q'?'q (rápida)':o+' ('+R[o].n+')',estado:{done:'hecha',skip:'no hecha',merge:'repartida'}[r.st.s]||'pendiente',opciones:ok.map(x=>x+'='+(SH[x]||R[x].n)).join('; ')+'; q=rápida sin cocinar'};if(k===t&&r.st.s!=='merge')c.ingredientes=itemsTxt(r.it);return c})}})}}
+ return{datos:r0,dias:days.map(k=>{const pl=plan(k),m=macOf(nominal(TPL(pl.type)),pl.sc);return{fecha:k,tipo:pl.type+' ('+tName(pl.type)+')',kcal:Math.round(m.k),comidas:pl.rows.map(r=>{const o=optOf(k,r.slot,r.i),ok=r.slot.o.filter(x=>okRecipe(x,k,r.slot,r.i));const c={id:r.slot.id,comida:r.slot.n,raciones:Object.entries(r.slot.ex).map(([g,v])=>fq(rnd(v*(pl.sc[g]||1),.5))+L[g]).join(' '),plato:o==='q'?'q (rápida)':o+' ('+rn(o)+')',estado:{done:'hecha',skip:'no hecha',merge:'repartida'}[r.st.s]||'pendiente',opciones:ok.map(x=>x+'='+rsh(x)).join('; ')+'; q=rápida sin cocinar'};if(k===t&&r.st.s!=='merge')c.ingredientes=itemsTxt(r.it);return c})}})}}
 function SYS(){return `Eres el coach de nutrición deportiva de la app "Plan nutricional". El plan viene de su dietista-nutricionista y usa raciones de intercambio (P proteína, H hidratos, F fruta, V verdura, L lácteo, G grasa); la app escala las cantidades a su peso y objetivo. Hoy es ${key(new Date())} (${WD[new Date().getDay()]}).
 Responde SOLO con un objeto JSON: {"respuesta":"...","cambios":[...]}.
 - respuesta: en español, cercana y breve (máximo 120 palabras), texto plano sin markdown ni emojis. Si cambias algo, dilo.
@@ -1011,7 +1026,7 @@ function applyChanges(list){const done=[],fd=k=>fmtD(fromKey(k),{weekday:'long'}
  if(!okDate(c.fecha))return;
  if(c.tipo==='dia'){if(!sKeys().includes(c.valor))return;S.days[c.fecha]=S.days[c.fecha]||{};delete S.days[c.fecha].type;if(c.valor!==dayType(c.fecha))S.days[c.fecha].type=c.valor;save();done.push(`${fd(c.fecha)}: día de ${tName(c.valor).toLowerCase()}`);return}
  const slot=slotOf(c.fecha,c.comida);
- if(c.tipo==='plato'){if(c.opcion!=='q'&&!slot.o.includes(c.opcion))return;setMs(c.fecha,c.comida,{o:c.opcion,sub:null});done.push(`${slot.n.toLowerCase()} del ${fd(c.fecha)}: ${c.opcion==='q'?'versión rápida':R[c.opcion].n}`)}
+ if(c.tipo==='plato'){if(c.opcion!=='q'&&!slot.o.includes(c.opcion))return;setMs(c.fecha,c.comida,{o:c.opcion,sub:null});done.push(`${slot.n.toLowerCase()} del ${fd(c.fecha)}: ${c.opcion==='q'?'versión rápida':rn(c.opcion)}`)}
  else if(c.tipo==='estado'){const v={hecha:'done',no_hecha:'skip',repartir:'merge'}[c.estado]||null;setMs(c.fecha,c.comida,{s:v});done.push(`${slot.n.toLowerCase()} del ${fd(c.fecha)}: ${c.estado.replace('_',' ')}`)}
  }catch(e){}});return done}
 function parseJ(t){if(t&&typeof t==='object')return t;t=String(t||'').replace(/^```(json)?|```$/gm,'').trim();try{return JSON.parse(t)}catch(e){const m=t.match(/\{[\s\S]*\}/);if(m)try{return JSON.parse(m[0])}catch(e2){}return{respuesta:t}}}
