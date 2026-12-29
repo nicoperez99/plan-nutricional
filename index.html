@@ -29,49 +29,50 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-:root[data-skin=sport]{--fc:"Barlow Condensed",Barlow,system-ui,sans-serif;--fb:Barlow,system-ui,sans-serif;--bg:light-dark(#eceef1,#0e1012);--card:light-dark(#fff,#181b1f);--ink:light-dark(#14171b,#f2f3f5);--mut:light-dark(#5a616a,#9aa1aa);--line:light-dark(#d9dde2,#2a2f35);--red:light-dark(#e03a1f,#f0502f);--redk:light-dark(#b52b14,#c43d22);--band:light-dark(#15181c,#16191d);--gP:light-dark(#c4321d,#ff7a62);--ok:light-dark(#1f8a4c,#5fd08f)}
+:root[data-skin=sport]{--fc:Barlow,system-ui,sans-serif;--fb:Barlow,system-ui,sans-serif;--bg:light-dark(#f2f3f5,#0b0c0e);--card:light-dark(#fff,#16181c);--ink:light-dark(#111316,#f2f3f5);--mut:light-dark(#5d646e,#8e959e);--line:light-dark(#e1e4e8,#24272c);--red:var(--ink);--redk:#111316;--band:light-dark(#15171a,#121417);--ok:light-dark(#1e9e57,#3ddc84);--bad:light-dark(#d6342c,#ff5b52);--gP:light-dark(#2f6fe4,#5b95ff);--gC:light-dark(#d9730d,#ff9f43);--gG:light-dark(#0f9d8f,#2ec4b6);--gV:light-dark(#1e9e57,#3ddc84);--gF:light-dark(#c2416b,#ff7aa2);--gL:light-dark(#5a63c9,#9aa5ff)}
 [data-skin=sport] body{font-variant-numeric:tabular-nums}
-[data-skin=sport] .band{position:relative;border-radius:0;padding-bottom:34px;background:radial-gradient(circle at 104% 30%,transparent 0 118px,rgba(255,255,255,.06) 119px 121px,transparent 122px),linear-gradient(90deg,transparent calc(100% - 2px),rgba(255,255,255,.07) calc(100% - 2px)) 0 0/58px 100%,linear-gradient(178deg,transparent calc(100% - 14px),var(--red) calc(100% - 13px)),var(--band)}
-[data-skin=sport] h1,[data-skin=sport] h2,[data-skin=sport] h3{font-weight:700}
-[data-skin=sport] .dnav h1,[data-skin=sport] .kc,[data-skin=sport] .meal h3,[data-skin=sport] .sec,[data-skin=sport] .sheet h2,[data-skin=sport] .costh b{font-style:italic}
-[data-skin=sport] .dnav h1{font-size:clamp(38px,10.5vw,56px);line-height:.98}
-[data-skin=sport] .dnav small{font-style:normal}
-[data-skin=sport] .top b{font-style:italic;font-size:21px}
+[data-skin=sport] h1,[data-skin=sport] h2,[data-skin=sport] h3{font-weight:600;letter-spacing:-.01em}
+[data-skin=sport] .band{background:var(--band);border-radius:0;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:18px}
+[data-skin=sport] .top b{font-size:17px;font-weight:600}
 [data-skin=sport] .top b svg{display:none}
-[data-skin=sport] .top b::before{content:"";width:9px;height:18px;background:var(--red);transform:skewX(-16deg);margin-right:4px}
-[data-skin=sport] .kc{font-size:clamp(52px,14vw,72px);line-height:.95}
-[data-skin=sport] .kc span{font-style:normal}
-[data-skin=sport] .ib{border-radius:6px;background:rgba(255,255,255,.1)}
-[data-skin=sport] .mac i{height:10px;border-radius:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 11px,transparent 11px 14px)}
-[data-skin=sport] .mac i b{border-radius:0;background:repeating-linear-gradient(90deg,#fff 0 11px,transparent 11px 14px)}
-[data-skin=sport] .mac:nth-of-type(1) i b{background:repeating-linear-gradient(90deg,#ff6a4d 0 11px,transparent 11px 14px)}
-[data-skin=sport] .mac:nth-of-type(2) i b{background:repeating-linear-gradient(90deg,#f6b23a 0 11px,transparent 11px 14px)}
-[data-skin=sport] .meal,[data-skin=sport] .card,[data-skin=sport] .wr,[data-skin=sport] .day,[data-skin=sport] .kpis div,[data-skin=sport] .weigh{border-radius:4px;box-shadow:none}
-[data-skin=sport] .meal,[data-skin=sport] .card{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
-[data-skin=sport] .meal h3{font-size:27px}
-[data-skin=sport] .meal h3 small{font-style:normal}
-[data-skin=sport] .sec{display:flex;align-items:center;gap:10px}
-[data-skin=sport] .sec::before{content:"";width:10px;height:.9em;background:var(--red);transform:skewX(-16deg);flex:none}
-[data-skin=sport] .btn,[data-skin=sport] .acts button,[data-skin=sport] .seg,[data-skin=sport] .seg button,[data-skin=sport] .opts button,[data-skin=sport] .sugs button,[data-skin=sport] .wq input,[data-skin=sport] .alts button,[data-skin=sport] .stats div,[data-skin=sport] .banner,[data-skin=sport] .wc,[data-skin=sport] .msg,[data-skin=sport] .rvk div,[data-skin=sport] .chip,[data-skin=sport] .badge{border-radius:4px}
-[data-skin=sport] .seg,[data-skin=sport] .stats div,[data-skin=sport] .banner{background:rgba(255,255,255,.08)}
-[data-skin=sport] .seg{padding:4px 8px}
-[data-skin=sport] .seg button{position:relative;isolation:isolate;font-weight:700}
-[data-skin=sport] .seg button[aria-pressed=true]{background:none;color:#fff}
-[data-skin=sport] .seg button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:skewX(-14deg);border-radius:3px}
-[data-skin=sport] .band .weigh{border:0;box-shadow:inset 4px 0 0 var(--red)}
-[data-skin=sport] .btn.light{background:var(--red);color:#fff}
-[data-skin=sport] .btn{font-weight:700}
-[data-skin=sport] .opts button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-[data-skin=sport] .acts .on-done{background:var(--ok)}
-[data-skin=sport] nav.tabs{border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
-[data-skin=sport] nav.tabs a{position:relative}
+[data-skin=sport] #sync{color:#8e959e;opacity:1}
+[data-skin=sport] .dnav h1{font-size:clamp(28px,7.5vw,38px)}
+[data-skin=sport] .dnav small,[data-skin=sport] .note{color:#8e959e;opacity:1}
+[data-skin=sport] .ib{border-radius:12px;background:rgba(255,255,255,.07)}
+[data-skin=sport] .seg{background:rgba(255,255,255,.06);border-radius:12px}
+[data-skin=sport] .seg button{border-radius:9px;color:#aeb4bc;font-weight:600}
+[data-skin=sport] .seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+[data-skin=sport] .banner,[data-skin=sport] .stats div{background:rgba(255,255,255,.06);border-radius:12px;color:#d5d9de}
+[data-skin=sport] .banner a{color:#fff}
+[data-skin=sport] .band .weigh{border:1px solid var(--line);border-radius:14px}
+[data-skin=sport] .btn.light{background:#fff;color:#111316}
+[data-skin=sport] .btn{background:var(--ink);color:var(--card);font-weight:600;border-radius:12px}
+[data-skin=sport] .btn.ghost{background:transparent;color:var(--ink)}
+[data-skin=sport] .meal,[data-skin=sport] .card,[data-skin=sport] .wr,[data-skin=sport] .day,[data-skin=sport] .kpis div,[data-skin=sport] .weigh{border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+[data-skin=sport] .acts button,[data-skin=sport] .opts button,[data-skin=sport] .sugs button,[data-skin=sport] .wq input,[data-skin=sport] .alts button,[data-skin=sport] .wc,[data-skin=sport] .msg,[data-skin=sport] .rvk div{border-radius:10px}
+[data-skin=sport] .chip,[data-skin=sport] .badge{border-radius:6px}
+[data-skin=sport] .b-skip,[data-skin=sport] .acts .on-skip{background:var(--bad);border-color:var(--bad);color:#fff}
+[data-skin=sport] .msg.u{color:var(--card)}
+[data-skin=sport] .wr.today,[data-skin=sport] .day.today{box-shadow:none;border-color:var(--ink)}
+[data-skin=sport] nav.tabs{border-radius:0;box-shadow:none}
 [data-skin=sport] nav.tabs a[aria-current=page]{color:var(--ink)}
-[data-skin=sport] nav.tabs a[aria-current=page]::before{content:"";position:absolute;top:-1px;left:24%;right:24%;height:4px;background:var(--red);transform:skewX(-20deg)}
-[data-skin=sport] nav.tabs a[aria-current=page] svg{stroke:var(--red)}
-[data-skin=sport] .sheet>div{border-radius:6px 6px 0 0}
-[data-skin=sport] .kc,[data-skin=sport] .stats b,[data-skin=sport] .big,[data-skin=sport] .rvk b{font-weight:700}
-[data-skin=sport] .crow i{border-radius:0;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 12px)}
-[data-skin=sport] .crow i b{border-radius:0;background:repeating-linear-gradient(90deg,var(--red) 0 9px,transparent 9px 12px)}
+[data-skin=sport] .sheet>div{border-radius:18px 18px 0 0}
+[data-skin=sport] .kc,[data-skin=sport] .costh b,[data-skin=sport] .big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600}
+[data-skin=sport] .crow i b{background:var(--mut)}
+.seg2{display:flex;gap:6px;margin-top:10px}.seg2 button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pro{display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}
+.pro svg{width:100%;height:auto;display:block}
+.prow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px;color:#c9ced4}
+.prow:last-child{border-bottom:0}
+.prow i{width:8px;height:8px;border-radius:50%;align-self:center}
+.prow b{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:20px;color:#fff}
+.prow small{grid-column:2/4;color:#8e959e;font-size:12px;margin-top:-4px}
+.pkc{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.pkc b{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;font-size:clamp(44px,12vw,56px);line-height:1;color:#fff}
+.pkc span{color:#8e959e;font-size:14px}
+.pbar{display:flex;gap:3px;height:8px;margin-top:14px}
+.pbar i{border-radius:3px}
+.plab{display:flex;justify-content:space-between;font-size:12px;color:#8e959e;margin-top:6px}
 .skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .skins button{min-height:64px;border-radius:14px;border:2px solid var(--line);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
 .skins button[aria-pressed=true]{border-color:var(--ink)}
@@ -619,7 +620,7 @@ function ringSvg(type){
   const m=rad(a+pc*1.8);out+=`<text x="${(cx+r*Math.cos(m)).toFixed(1)}" y="${(cy+r*Math.sin(m)+6).toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="700" font-size="${pc>=30?19:16}" fill="#fff">${pc}%</text>`;a+=pc*3.6});
  return `<svg class="plate" viewBox="0 0 200 200" role="img" aria-label="Plato del día: ${segs.map(s=>s[2]+' '+s[1]+'%').join(', ')}"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="100" cy="100" r="52" fill="rgba(255,255,255,.06)"/>${out}${segs.map((s,i)=>`<rect x="66" y="${80+i*18}" width="9" height="9" fill="${PC[s[0]]}" transform="skewX(-12)" transform-origin="70 ${84+i*18}"/><text x="80" y="${89+i*18}" font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="12.5" fill="#fff">${s[2]}</text>`).join('')}</svg>`
 }
-const SKP={rosa:{PC:{V:'#4fb07f',C:'#f0a93b',P:'#e0607e'},in:'#fde9f0',ln:'#f6cfdc',pdf:{R:[212,80,127],I:[61,31,48],F:[255,240,245],L:[246,214,226]}},sport:{PC:{V:'#2e9e5b',C:'#f2a20c',P:'#e03a1f'},in:'#eef0f2',ln:'#d9dde2',pdf:{R:[224,58,31],I:[21,24,28],F:[238,240,242],L:[220,223,227]}}};
+const SKP={rosa:{PC:{V:'#4fb07f',C:'#f0a93b',P:'#e0607e'},in:'#fde9f0',ln:'#f6cfdc',pdf:{R:[212,80,127],I:[61,31,48],F:[255,240,245],L:[246,214,226]}},sport:{PC:{V:'#3ddc84',C:'#ff9f43',P:'#5b95ff'},in:'#eef0f2',ln:'#d9dde2',pdf:{R:[21,23,26],I:[17,19,22],F:[242,243,245],L:[225,228,232]}}};
 const skin=()=>SKP[S.profile.skin]||SKP.rosa;
 const PC=new Proxy({},{get:(o,k)=>skin().PC[k]});
 function exChips(ex,sc){return Object.keys(ex).map(g=>`<span class="chip c${g}">${fq(rnd(ex[g]*(sc[g]||1),.5))} ${GS[g]}</span>`).join('')}
@@ -627,6 +628,16 @@ function ingLi(x,k,id){const f=FD[x.f];const can=k&&f.g!=='X'&&x.orig!==undefine
  const inner=`<span class="d c${f.g}"></span><b>${esc(fmtQ(x.q,f.u))}</b><span>${esc(f.n)}${x.adapted?' <em class="subd">· adaptado</em>':x.subd?' <em class="subd">· cambiado</em>':''}${S.profile.gf&&GFCHK.has(x.f)?' <em class="gfc">· compra «sin gluten»</em>':''}</span>${can?'<span class="sw" aria-hidden="true">⇄</span>':'<span></span>'}`;
  return `<li>${can?`<button data-act="sub" data-k="${k}" data-id="${id}" data-ii="${x.ii}" aria-label="Cambiar ${esc(f.n)}">`:'<button disabled>'}${inner}</button></li>`}
 
+function proHead(m,dm,pl,t,w){
+ const C={P:'#5b95ff',C:'#ff9f43',F:'#2ec4b6',V:'#3ddc84'},R=[['Proteína',m.p,dm.p,C.P],['Hidratos',m.c,dm.c,C.C],['Grasa',m.f,dm.f,C.F]];
+ const ring=(r,v,dv,col)=>{const L=2*Math.PI*r,f=v?Math.min(1,dv/v):0;return `<circle cx="70" cy="70" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>${f>0?`<circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(L*f).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 70 70)"/>`:''}`};
+ const full=m.k&&dm.k>=m.k*.97,pct=m.k?Math.round(dm.k/m.k*100):0;
+ const svg=`<svg viewBox="0 0 140 140" role="img" aria-label="Hecho hoy: ${R.map(x=>x[0]+' '+n0(x[2])+' de '+n0(x[1])+' g').join(', ')}">${ring(62,R[0][1],R[0][2],R[0][3])}${ring(49,R[1][1],R[1][2],R[1][3])}${ring(36,R[2][1],R[2][2],R[2][3])}<text x="70" y="74" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="600" font-size="24" fill="${full?C.V:'#fff'}">${pct}%</text><text x="70" y="90" text-anchor="middle" font-family="Barlow,sans-serif" font-size="10" fill="#8e959e">hecho</text></svg>`;
+ const plate=tm(pl.type).plate,nm={V:'Verdura',C:'Hidratos',P:'Proteína'};
+ return `<div class="pkc"><b>${n0(m.k)}</b><span>kcal · ${t?esc(GOALN[t.g].toLowerCase())+' · '+n1(w)+' kg':'plan original'}</span></div>
+ <div class="pro">${svg}<div>${R.map(([lab,v,dv,col])=>`<div class="prow"><i style="background:${col}"></i><span>${lab}</span><b>${n0(v)} g</b><small>${n0(dv)} g hecho${w?' · '+n1(v/w)+' g/kg':''}</small></div>`).join('')}</div></div>
+ <div class="pbar" role="img" aria-label="Plato: ${plate.map(([g,pc])=>nm[g]+' '+pc+'%').join(', ')}">${plate.map(([g,pc])=>`<i style="flex:${pc};background:${C[g]}"></i>`).join('')}</div><div class="plab">${plate.map(([g,pc])=>`<span>${nm[g]} ${pc} %</span>`).join('')}</div>`
+}
 function rHoy(){
  const k=view.date,d=fromKey(k),pl=plan(k),t=target(pl.type,undefined,k),isToday=k===key(new Date());
  const tot=nominal(TPL(pl.type)),m=macOf(tot,pl.sc);
@@ -639,8 +650,8 @@ function rHoy(){
  <div class="top"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Plan nutricional</b><span id="sync"></span></div>
  <div class="dnav"><button class="ib" data-act="day" data-n="-1" aria-label="Día anterior">‹</button><h1 class="cap">${esc(fmtD(d,{weekday:'long',day:'numeric',month:'short'}))}<small>${isToday?'Hoy · ':''}${nDone}/${nMeals} comidas hechas</small></h1><button class="ib" data-act="day" data-n="1" aria-label="Día siguiente">›</button></div>
  ${isToday?weighCard():''}<div class="seg" role="group" aria-label="Tipo de día">${Object.keys(TYPES).map(x=>`<button data-act="type" data-t="${x}" aria-pressed="${x===pl.type}">${TYPES[x]}</button>`).join('')}</div>
- <div class="hgrid">${plateSvg(pl.type)}<div><div class="kc">${n0(m.k)}<span>kcal</span></div><p class="note">${t?GOALN[t.g]+' · plan adaptado a '+n1(w)+' kg':'Plan original de tu nutricionista'}</p>
- ${bar('Proteína',m.p,dm.p)}${bar('Hidratos',m.c,dm.c)}${bar('Grasa',m.f,dm.f)}</div></div>
+ ${S.profile.skin==='sport'?proHead(m,dm,pl,t,w):`<div class="hgrid">${plateSvg(pl.type)}<div><div class="kc">${n0(m.k)}<span>kcal</span></div><p class="note">${t?GOALN[t.g]+' · plan adaptado a '+n1(w)+' kg':'Plan original de tu nutricionista'}</p>
+ ${bar('Proteína',m.p,dm.p)}${bar('Hidratos',m.c,dm.c)}${bar('Grasa',m.f,dm.f)}</div></div>`}
  ${!t?`<div class="banner"><span>Cantidades tal cual el PDF. Pon tu peso y objetivo para adaptarlas.</span><a href="#perfil">Adaptar</a></div>`:t.warn?`<div class="banner"><span>${esc(t.warn)}</span></div>`:''}
  ${phaseBanner(pl,t)}${pl.type!=='rest'&&pl.type!=='comp'?`<div class="banner"><span>${pl.type==='game'?'Día de partido: plato con 50 % de hidratos. ':pl.type==='hard'?'Día exigente: más hidratos en el plato. ':''}Bebe ${t?n0(Math.round(t.w*.5)*10)+'–'+n0(Math.round(t.w*.7)*10):'500–700'} ml de agua unas 4 h antes de entrenar y come en las 1–2 h posteriores.</span></div>`:''}
  </div></section><div class="wrap list">`;
@@ -762,7 +773,7 @@ function rPerfil(){
  const p=P();
  const f=(id,lab,type,extra='')=>`<label>${lab}<input id="p_${id}" data-pf="${id}" type="${type}" inputmode="decimal" value="${esc(p[id])}" ${extra}></label>`;
  return `<section class="band"><div class="wrap"><div class="top"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Plan nutricional</b><span id="sync"></span></div><div class="dnav"><h1>Tu objetivo<small>Con tus datos, las cantidades del plan se escalan a tu peso y meta</small></h1></div></div></section>
- <div class="wrap"><div class="card" style="margin-top:18px"><h3>Estilo de la app</h3><div class="skins" role="group" aria-label="Estilo"><button data-act="skin" data-v="rosa" aria-pressed="${S.profile.skin!=='sport'}" style="background:#fff4f7;color:#3d1f30"><i style="background:#d4507f"></i>Rosa</button><button data-act="skin" data-v="sport" aria-pressed="${S.profile.skin==='sport'}" style="background:#17191d;color:#fff"><i style="background:#e03a1f;border-radius:4px"></i>Deportivo</button></div><p class="small muted" style="margin:8px 0 0">Cada persona elige el suyo; se guarda con tus datos.</p></div>${sportCard()}${dietCard()}<div class="card" style="margin-top:12px"><div class="form">
+ <div class="wrap"><div class="card" style="margin-top:18px"><h3>Estilo de la app</h3><div class="skins" role="group" aria-label="Estilo"><button data-act="skin" data-v="rosa" aria-pressed="${S.profile.skin!=='sport'}" style="background:#fff4f7;color:#3d1f30"><i style="background:#d4507f"></i>Rosa</button><button data-act="skin" data-v="sport" aria-pressed="${S.profile.skin==='sport'}" style="background:#121417;color:#fff"><i style="background:conic-gradient(#5b95ff 0 33%,#ff9f43 0 66%,#2ec4b6 0)"></i>Deportivo</button></div>${S.profile.skin==='sport'?`<div class="seg2" role="group" aria-label="Modo"><button data-act="stheme" data-v="dark" aria-pressed="${(S.profile.sportTheme??'dark')==='dark'}">Oscuro</button><button data-act="stheme" data-v="light" aria-pressed="${S.profile.sportTheme==='light'}">Claro</button><button data-act="stheme" data-v="" aria-pressed="${S.profile.sportTheme===''}">Como el móvil</button></div>`:''}<p class="small muted" style="margin:8px 0 0">Cada persona elige el suyo; se guarda con tus datos.</p></div>${sportCard()}${dietCard()}<div class="card" style="margin-top:12px"><div class="form">
  <label>Sexo<select id="p_sex" data-pf="sex"><option value="m"${p.sex==='m'?' selected':''}>Hombre</option><option value="f"${p.sex==='f'?' selected':''}>Mujer</option></select></label>
  ${f('age','Edad (años)','number','min="14" max="90"')}${f('height','Altura (cm)','number','min="120" max="230"')}${f('weight','Peso actual (kg)','number','step="0.1"')}${f('target','Peso objetivo (kg)','number','step="0.1"')}
  <label>Día a día, sin contar el deporte<select id="p_job" data-pf="job">${[['sed','Sentado casi todo el día (oficina)'],['mod','De pie o caminando bastante'],['fis','Trabajo físico']].map(([v,l])=>`<option value="${v}"${(p.job||'mod')===v?' selected':''}>${l}</option>`).join('')}</select></label>
@@ -1061,7 +1072,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setT
 function render(){
  const app=$('#app'),y=window.scrollY,sameTab=app.dataset.tab===view.tab;
  app.innerHTML=view.tab==='semana'?rSemana():view.tab==='compra'?rCompra():view.tab==='perfil'?rPerfil():view.tab==='guia'?rGuia():view.tab==='coach'?rCoach():rHoy();
- app.dataset.tab=view.tab;document.documentElement.dataset.skin=S.profile.skin==='sport'?'sport':'rosa';
+ app.dataset.tab=view.tab;document.documentElement.dataset.skin=S.profile.skin==='sport'?'sport':'rosa';document.documentElement.dataset.theme=S.profile.skin==='sport'?(S.profile.sportTheme??'dark'):'';
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===view.tab?'page':'false'));
  setSync(!!dref);if(view.tab==='perfil')rRes();if(view.tab==='coach')initChat();
  if(sameTab)window.scrollTo(0,y)
@@ -1083,6 +1094,7 @@ document.addEventListener('click',e=>{
  else if(a==='shop'){view.shop=d.v;render()}
  else if(a==='wkm'){view.wkm=d.v;render()}
  else if(a==='skin'){S.profile.skin=d.v;save();render()}
+ else if(a==='stheme'){S.profile.sportTheme=d.v;save();render()}
  else if(a==='seasonsch'){S.schedule=(sport().sch[S.profile.season||'season']||sch0()).slice();save();render();toast('Semana tipo actualizada')}
  else if(a==='addcomp'){const dd=$('#c_d').value,nm=$('#c_n').value.trim().slice(0,60),cat=$('#c_cat')?parseFloat(String($('#c_cat').value).replace(',','.')):NaN;if(!/^\d{4}-\d{2}-\d{2}$/.test(dd)){toast('Pon la fecha');return}
   const c={d:dd,n:nm||'Competición'};if(sport().cat&&cat>30&&cat<200){c.cat=cat;c.lr=curW()>cat}S.profile.comps=(S.profile.comps||[]).concat([c]);save();render();toast('Competición añadida')}
