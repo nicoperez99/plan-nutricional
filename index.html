@@ -87,6 +87,7 @@ button{cursor:pointer}
 .crow i{display:block;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
 .crow i b{display:block;height:100%;background:var(--red);border-radius:5px}
 .cost .toggle{color:var(--ink);margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.capr{font-style:normal;font-size:12px;font-weight:700;color:var(--gC);border:1px solid currentColor;border-radius:20px;padding:0 7px;margin-left:4px;white-space:nowrap}
 .crow em{font-style:normal;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
@@ -536,10 +537,15 @@ function fmtQ(q,u){
  return fq(q)+' '+(q>1&&PL[u]?PL[u]:u)
 }
 /* Modo ahorro: cambios dentro del mismo grupo de intercambio por la opción más barata */
-const AHS={salmon:'pollo',ternera:'cerdo',frutosrojos:'platano',arandanos:'platano',fresas:'platano',pina:'naranja',uvas:'naranja',esparrago:'espinaca',champi:'verduras',rucula:'lechuga',pepino:'zanahoria',pan:'panint',arrozint:'arroz',quinoa:'arroz',tortarroz:'panint',boniato:'patata',aguacate:'aceite',almendras:'cacahuetes',nueces:'cacahuetes',panSGp:'panSG'};
-const NAMEW={salmon:[/salmón/gi,'pollo'],ternera:[/ternera/gi,'cerdo'],frutosrojos:[/frutos rojos/gi,'plátano'],arandanos:[/arándanos/gi,'plátano'],fresas:[/fresas/gi,'plátano'],aguacate:[/aguacate/gi,'aceite'],tortarroz:[/tortitas de arroz/gi,'tostadas'],boniato:[/boniato/gi,'patata'],quinoa:[/quinoa/gi,'arroz'],champi:[/champiñones/gi,'verduras'],esparrago:[/espárragos/gi,'espinacas'],almendras:[/almendras/gi,'cacahuetes'],nueces:[/nueces/gi,'cacahuetes'],pina:[/piña/gi,'naranja'],uvas:[/uvas/gi,'naranja']};
-function rname(id,n){if(!P().ahorro||!R[id])return n;R[id].i.forEach(([f])=>{const w=NAMEW[f];if(!w)return;const x=adaptIt({f,q:1});if(x&&x.f!==f&&x.f===AHS[f])n=n.replace(w[0],m=>m[0]===m[0].toUpperCase()?w[1][0].toUpperCase()+w[1].slice(1):w[1])});return n}
-const rn=id=>rname(id,R[id].n),rsh=id=>rname(id,SH[id]||R[id].n);
+const AHS={salmon:['pollo','pavo','cerdo'],ternera:['cerdo','picada','pollo'],frutosrojos:['platano','manzana','naranja','mandarina'],arandanos:['platano','manzana','mandarina'],fresas:['platano','naranja','manzana'],pina:['naranja','mandarina','manzana'],uvas:['mandarina','manzana','naranja'],esparrago:['espinaca','brocoli','calabaza'],champi:['verduras','espinaca','calabaza'],rucula:['lechuga','espinaca'],pepino:['zanahoria','tomate'],pan:['panint'],arrozint:['arroz'],quinoa:['arroz'],tortarroz:['panint'],boniato:['patata'],aguacate:['aceite','cacahuetes'],almendras:['cacahuetes','cremacac'],nueces:['cacahuetes','cremacac'],panSGp:['panSG']};
+/* capricho: con el modo ahorro, cada comida tiene una versión de las caras cada 2 semanas (≈3 a la semana) */
+const capr=(k,i)=>!!(P().ahorro&&k&&i!=null&&((dayNum(k)+i*4)%14+14)%14===0);
+const hsh=t=>{let h=0;for(const c of String(t||''))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function pickAh(f,rid){const P0=P();const L=(AHS[f]||[]).filter(t=>lvl(t)!=='no'&&!(P0.gf&&GFS[t]&&!GFS[f]));return L.length?L[hsh(rid+f)%L.length]:null}
+const NAMEW={salmon:/salmón/gi,ternera:/ternera/gi,frutosrojos:/frutos rojos/gi,arandanos:/arándanos/gi,fresas:/fresas/gi,aguacate:/aguacate/gi,tortarroz:/tortitas( de arroz)?/gi,boniato:/boniato/gi,quinoa:/quinoa/gi,champi:/champiñones/gi,esparrago:/espárragos/gi,almendras:/almendras/gi,nueces:/nueces/gi,pina:/piña/gi,uvas:/uvas/gi,rucula:/rúcula/gi,pepino:/pepino/gi};
+const TW={pollo:'pollo',pavo:'pavo',cerdo:'cerdo',picada:'carne picada',platano:'plátano',naranja:'naranja',manzana:'manzana',mandarina:'mandarina',espinaca:'espinacas',brocoli:'brócoli',calabaza:'calabaza',verduras:'verduras',aceite:'aceite',cacahuetes:'cacahuetes',cremacac:'crema de cacahuete',patata:'patata',arroz:'arroz',lechuga:'lechuga',zanahoria:'zanahoria',tomate:'tomate',panint:'pan'};
+function rname(id,n,k,i){if(!P().ahorro||!R[id]||capr(k,i))return n;R[id].i.forEach(([f])=>{const w=NAMEW[f];if(!w)return;const x=adaptIt({f,q:1},id);if(!x||x.f===f||!(AHS[f]||[]).includes(x.f))return;const to=f==='tortarroz'?'tostadas':TW[x.f]||FD[x.f].n.toLowerCase();n=n.replace(w,m=>m[0]===m[0].toUpperCase()?to[0].toUpperCase()+to.slice(1):to)});return n}
+const rn=(id,k,i)=>rname(id,R[id].n,k,i),rsh=(id,k,i)=>rname(id,SH[id]||R[id].n,k,i);
 const GFS={panint:'panSG',panblanco:'panSG',pan:'panSGp',pasta:'pastaSG',avena:'avenaSG',tortilla:'tortmaiz',masa:'masaSG',panhamb:'panhambSG',soja:'tamari'};
 const GFCHK=new Set(['jamon','queso','whey','carbpolvo','chocolate','mayonesa','tortarroz','hummus','isotonica','cottage']);
 const LFS={leche:'lecheSL',yogur:'yogurSL',lechechorro:'lecheSLch'};
@@ -549,8 +555,8 @@ const lvl=f=>{const a=S.profile.avoid||{};for(const k in AVC)if(a[k]&&AVC[k].f.i
 const glut=f=>!!GFS[f];
 const okFood=f=>!(S.profile.gf&&glut(f))&&!(S.profile.lf&&LFS[f])&&lvl(f)!=='no';
 function altFor(f){const g=FD[f].g;for(const c of (AVR[f]||[]))if(okFood(c))return c;if(!FD[f].per)return null;const c=FL.find(r=>r[3]===g&&r[4]>0&&r[0]!==f&&okFood(r[0])&&r[5]===FD[f].a)||FL.find(r=>r[3]===g&&r[4]>0&&r[0]!==f&&okFood(r[0]));return c?c[0]:null}
-function adaptIt(x){let f=x.f,q=x.q,chg=false;const P0=S.profile;const step=to=>{const a=FD[f],b=FD[to];if(a.per&&b.per)q=q/a.per*b.per;f=to;chg=true};
- const ah=()=>{const to=AHS[f];if(P0.ahorro&&to&&!(P0.gf&&GFS[to]&&!GFS[f])&&lvl(to)!=='no')step(to)};ah();
+function adaptIt(x,rid,noAh){let f=x.f,q=x.q,chg=false;const P0=S.profile;const step=to=>{const a=FD[f],b=FD[to];if(a.per&&b.per)q=q/a.per*b.per;f=to;chg=true};
+ const ah=()=>{if(!P0.ahorro||noAh)return;const to=pickAh(f,rid);if(to)step(to)};ah();
  if(P0.gf&&GFS[f])step(GFS[f]);ah();if(P0.lf&&LFS[f])step(LFS[f]);if(lvl(f)==='no'){const to=altFor(f);if(to)step(to);else return null}
  return chg?Object.assign({},x,{f,q:FD[f].g==='X'?q:rnd(q,FD[f].st),subd:true,adapted:true}):x}
 function okRecipe(id,k,slot,i){let poco=false;for(const [f] of R[id].i){const l=lvl(f);if(l==='no')return false;if(l==='poco')poco=true}return !poco||(dayNum(k)+i*3)%7===0}
@@ -570,14 +576,15 @@ const ms=(k,id)=>((S.days[k]||{}).m||{})[id]||{};
 function setMs(k,id,patch){const d=S.days[k]=S.days[k]||{};d.m=d.m||{};const m=Object.assign({},d.m[id]||{},patch);for(const x in m)if(m[x]===undefined||m[x]===null)delete m[x];d.m[id]=m;save()}
 const dayType=k=>{const o=S.days[k]&&S.days[k].type;if(o&&sKeys().includes(o))return o;const ph=phase(k);if(ph.id==='comp')return sport().ct;const wd=(fromKey(k).getDay()+6)%7;let t=S.schedule[wd];if(!sKeys().includes(t))t=sch0()[wd];if(ph.id==='week'&&sport().taper){if(ph.days===1&&S.profile.sport==='halt')return 'rest';if(ph.days<=3&&t==='hard')return 'train'}return t};
 const defType=k=>{const wd=(fromKey(k).getDay()+6)%7;const t=S.schedule[wd];return sKeys().includes(t)?t:sch0()[wd]};
-function optOf(k,slot,i){const s=ms(k,slot.id);if(s.o==='q')return 'q';if(s.o&&slot.o.includes(s.o))return s.o;const A=S.agent;if(A.pref&&A.prefFrom&&k>=A.prefFrom){const l=(A.order[slot.t+':'+slot.id]||[]).filter(x=>slot.o.includes(x));if(l.length){const lf=l.filter(x=>okRecipe(x,k,slot,i));const L=lf.length?lf:l;return L[(dayNum(k)+i)%L.length]}}const base=k<NEWD?slot.o.slice(0,slot.o0):slot.o,bf=base.filter(x=>okRecipe(x,k,slot,i));let L=bf.length?bf:base;if(P().ahorro&&L.length>2){const c=L.map(x=>[x,recCost(x)]).sort((a,b)=>a[1]-b[1]);L=c.slice(0,Math.max(2,Math.ceil(L.length*.6))).map(x=>x[0]).sort((a,b)=>base.indexOf(a)-base.indexOf(b))}return L[(dayNum(k)+i)%L.length]}
-function recCost(id){let t=0;R[id].i.forEach(([f,q])=>{const x=adaptIt({f,q});if(!x)return;const F=FD[x.f];if(F&&F.bf&&F.g!=='X')t+=x.q*F.bf*pr(x.f)});return t}
+function optOf(k,slot,i){const s=ms(k,slot.id);if(s.o==='q')return 'q';if(s.o&&slot.o.includes(s.o))return s.o;const A=S.agent;if(A.pref&&A.prefFrom&&k>=A.prefFrom){const l=(A.order[slot.t+':'+slot.id]||[]).filter(x=>slot.o.includes(x));if(l.length){const lf=l.filter(x=>okRecipe(x,k,slot,i));const L=lf.length?lf:l;return L[(dayNum(k)+i)%L.length]}}const base=k<NEWD?slot.o.slice(0,slot.o0):slot.o,bf=base.filter(x=>okRecipe(x,k,slot,i));let L=bf.length?bf:base;if(P().ahorro&&L.length>2){const c=L.map(x=>[x,recCost(x)]).sort((a,b)=>a[1]-b[1]);L=(capr(k,i)?(c.filter(x=>premR(x[0])).length?c.filter(x=>premR(x[0])):c.slice(-Math.max(1,Math.floor(L.length*.4)))):c.slice(0,Math.max(2,Math.ceil(L.length*.6)))).map(x=>x[0]).sort((a,b)=>base.indexOf(a)-base.indexOf(b))}return L[(dayNum(k)+i)%L.length]}
+const premR=id=>R[id].i.some(([f])=>AHS[f]&&!['pan','arrozint','tortarroz','panSGp','pepino','rucula'].includes(f)&&lvl(f)!=='no');
+function recCost(id){let t=0;R[id].i.forEach(([f,q])=>{const x=adaptIt({f,q},id);if(!x)return;const F=FD[x.f];if(F&&F.bf&&F.g!=='X')t+=x.q*F.bf*pr(x.f)});return t}
 function items(k,slot,i,sc,lr){
  const o=optOf(k,slot,i);if(o==='q')return quick(slot.ex,sc).map((x,ii)=>Object.assign(x,{ii})).map(x=>lr?lrItem(x):x);
  const sub=ms(k,slot.id).sub||{};
  return R[o].i.map(([f,q],ii)=>{const fd=FD[f];let qq=q*(sc[fd.g]||1),ff=f;
   if(sub[ii]&&FD[sub[ii]]&&fd.per){const a=FD[sub[ii]];qq=qq/fd.per*a.per;ff=a.id}
-  let it={f:ff,q:fd.g==='X'?q:rnd(qq,FD[ff].st),g:fd.g,ii,orig:f,subd:ff!==f};it=adaptIt(it);if(!it)return null;return lr&&fd.g!=='X'?Object.assign(lrItem(it),{orig:f,ii}):it}).filter(Boolean)
+  let it={f:ff,q:fd.g==='X'?q:rnd(qq,FD[ff].st),g:fd.g,ii,orig:f,subd:ff!==f};it=adaptIt(it,o,capr(k,i));if(!it)return null;return lr&&fd.g!=='X'?Object.assign(lrItem(it),{orig:f,ii}):it}).filter(Boolean)
 }
 function plan(k){
  const type=dayType(k),tpl=SL[TPL(type)],sc=scales(type,k),lr=lowres(k);
@@ -637,8 +644,8 @@ function rHoy(){
  pl.rows.forEach(r=>{
   const s=r.st.s,o=optOf(k,r.slot,r.i),id=r.slot.id;
   const badge=s==='done'?'<span class="badge b-done">Hecha</span>':s==='skip'?'<span class="badge b-skip">No hecha</span>':s==='merge'?'<span class="badge b-merge">Repartida</span>':'';
-  h+=`<article class="meal${s==='merge'?' merged':''}"><header><div><h3>${r.slot.n}<small>${s==='merge'?(r.to?'Sus raciones pasan a '+r.to.toLowerCase():'No hay otra comida donde repartirla'):o==='q'?'Versión rápida, sin cocinar':esc(rn(o))}</small></h3><div class="chips">${exChips(r.slot.ex,pl.sc)}</div></div>${badge}</header>`;
-  h+=`<div class="opts" role="group" aria-label="Opciones de ${r.slot.n}">${r.slot.o.map(x=>`<button data-act="opt" data-k="${k}" data-id="${id}" data-o="${x}" aria-pressed="${x===o}">${esc(rn(x))}</button>`).join('')}<button data-act="opt" data-k="${k}" data-id="${id}" data-o="q" aria-pressed="${o==='q'}">Rápida / fuera de casa</button></div>`;
+  h+=`<article class="meal${s==='merge'?' merged':''}"><header><div><h3>${r.slot.n}<small>${s==='merge'?(r.to?'Sus raciones pasan a '+r.to.toLowerCase():'No hay otra comida donde repartirla'):o==='q'?'Versión rápida, sin cocinar':esc(rn(o,k,r.i))}${capr(k,r.i)?' <em class="capr">capricho</em>':''}</small></h3><div class="chips">${exChips(r.slot.ex,pl.sc)}</div></div>${badge}</header>`;
+  h+=`<div class="opts" role="group" aria-label="Opciones de ${r.slot.n}">${r.slot.o.map(x=>`<button data-act="opt" data-k="${k}" data-id="${id}" data-o="${x}" aria-pressed="${x===o}">${esc(rn(x,k,r.i))}</button>`).join('')}<button data-act="opt" data-k="${k}" data-id="${id}" data-o="q" aria-pressed="${o==='q'}">Rápida / fuera de casa</button></div>`;
   h+=`<ul class="ing">${r.it.map(x=>ingLi(x,o==='q'?null:k,id)).join('')}</ul>`;
   r.extra.forEach(e=>{h+=`<div class="xtra"><p>Añadido de ${e.from.toLowerCase()}</p><ul class="ing">${e.it.map(x=>ingLi(x)).join('')}</ul></div>`});
   if(o!=='q'&&R[o].t)h+=`<p class="tip">${esc(R[o].t)}</p>`;
@@ -665,7 +672,7 @@ function rSemana(){
   pl.rows.forEach(r=>{if(r.st.s==='merge')return;tot++;if(r.st.s==='done')done++;if(r.st.s==='skip')skip++})});
  let body;
  if(view.wkm==='grid'){
-  body=`<div class="wg">${days.map(k=>{const pl=pls[k],d=fromKey(k);return `<a class="wr${k===today?' today':''}" href="#hoy" data-act="goday" data-k="${k}"><div class="wd"><b>${esc(fmtD(d,{weekday:'short'}).replace('.',''))}</b><span>${d.getDate()}</span><i class="ty-${pl.type}">${TYPES[pl.type]}</i></div><div class="wm">${pl.rows.map(r=>{const o=optOf(k,r.slot,r.i);return `<div class="wc ${r.st.s||''}"><small>${SLOTC[r.slot.id]}</small><span>${esc(r.st.s==='merge'?'Repartida':rsh(o))}</span></div>`}).join('')}</div></a>`}).join('')}</div>
+  body=`<div class="wg">${days.map(k=>{const pl=pls[k],d=fromKey(k);return `<a class="wr${k===today?' today':''}" href="#hoy" data-act="goday" data-k="${k}"><div class="wd"><b>${esc(fmtD(d,{weekday:'short'}).replace('.',''))}</b><span>${d.getDate()}</span><i class="ty-${pl.type}">${TYPES[pl.type]}</i></div><div class="wm">${pl.rows.map(r=>{const o=optOf(k,r.slot,r.i);return `<div class="wc ${r.st.s||''}"><small>${SLOTC[r.slot.id]}</small><span>${esc(r.st.s==='merge'?'Repartida':rsh(o,k,r.i))}</span></div>`}).join('')}</div></a>`}).join('')}</div>
   <p class="small muted">Toca un día para ver las cantidades. Verde: hecha · tachada: no hecha. Cambia el tipo de día en Detalle.</p>`;
  }else{
   body=`<div class="wk">${days.map(k=>{const pl=pls[k],m=pl.m;
@@ -773,7 +780,7 @@ function dietCard(){const p=P(),a=p.avoid||{};
  ${p.gf?'<p class="small muted" style="margin:0 0 6px">Pan, pasta, avena, tortillas, masa de pizza y salsa de soja pasan a sus versiones sin gluten. Los procesados que pueden llevar gluten (fiambre, queso en lonchas, proteína, tortitas, chocolate, salsas) salen marcados para comprarlos con «sin gluten» o la espiga barrada. En casa: tostadora, tabla y aceite de freír propios.</p>':''}
  <label class="chk"><input type="checkbox" id="p_lf" data-act="diet" data-k="lf"${p.lf?' checked':''}>Sin lactosa</label>
  <label class="chk"><input type="checkbox" id="p_ah" data-act="diet" data-k="ahorro"${p.ahorro?' checked':''}>Modo ahorro</label>
- ${p.ahorro?'<p class="small muted" style="margin:0 0 6px">Mismas raciones y macros, pero con los platos más baratos de cada comida y cambios como salmón→pollo, ternera→cerdo, frutos rojos→plátano, aguacate→aceite, frutos secos→cacahuetes o espárragos→espinacas. En la lista te digo qué formato comprar (pechuga familiar, legumbre seca, garrafa de aceite…).</p>':''}
+ ${p.ahorro?'<p class="small muted" style="margin:0 0 6px">Mismas raciones y macros con los platos más baratos de cada comida. Lo caro se cambia por equivalentes que van rotando para no repetir (salmón→pollo, pavo o cerdo; frutos rojos→plátano, manzana o cítricos; aguacate→aceite o cacahuetes; espárragos→espinacas, brócoli o calabaza). Unas 3 comidas a la semana salen como «capricho», con la receta original. En la lista te digo qué formato comprar (pechuga familiar, legumbre seca, garrafa de aceite…).</p>':''}
  <p style="margin:12px 0 4px"><b>Lo que no te gusta</b></p><p class="small muted" style="margin:0">“Poco”: te lo propongo como mucho una o dos veces por semana. “Nunca”: lo quito de las opciones y, si un plato lo lleva, lo cambio por un equivalente.</p>
  <div class="form" style="margin-top:8px">${Object.entries(AVC).map(([k,v])=>`<label>${v.n}<select data-act="avoid" data-k="${k}" id="av_${k}"><option value=""${!a[k]?' selected':''}>Me gusta</option><option value="poco"${a[k]==='poco'?' selected':''}>Poco</option><option value="no"${a[k]==='no'?' selected':''}>Nunca</option></select></label>`).join('')}</div>
  ${a.pescado?`<p class="small" style="margin:10px 0 0">El pescado aporta omega‑3: la AESAN recomienda al menos 3 raciones por semana, sobre todo de pescado azul. ${a.pescado==='poco'?'Te propondré platos suaves de vez en cuando (merluza al horno, salmón con quinoa).':'Si no lo vas a tomar, coméntalo con tu dietista por si te conviene otra fuente de omega‑3.'}</p>`:''}
@@ -1014,7 +1021,7 @@ const okDate=k=>/^\d{4}-\d{2}-\d{2}$/.test(k||'')&&Math.abs(dayNum(k)-dayNum(key
 const slotOf=(k,id)=>{const tpl=SL[TPL(dayType(k))];const slot=tpl.find(x=>x.id===id);if(!slot)throw new Error('Ese día no tiene la comida '+id+'. Comidas: '+tpl.map(x=>x.id).join(', '));return slot};
 function chatCtx(){const t=key(new Date()),days=[t,key(addD(new Date(),1))],L={P:'P',C:'H',F:'F',V:'V',L:'L',G:'G'};
  const r0=resumen();delete r0.objetivos_por_dia;r0.ultimos_pesajes=S.weights.slice(-4);
- return{datos:r0,dias:days.map(k=>{const pl=plan(k),m=macOf(nominal(TPL(pl.type)),pl.sc);return{fecha:k,tipo:pl.type+' ('+tName(pl.type)+')',kcal:Math.round(m.k),comidas:pl.rows.map(r=>{const o=optOf(k,r.slot,r.i),ok=r.slot.o.filter(x=>okRecipe(x,k,r.slot,r.i));const c={id:r.slot.id,comida:r.slot.n,raciones:Object.entries(r.slot.ex).map(([g,v])=>fq(rnd(v*(pl.sc[g]||1),.5))+L[g]).join(' '),plato:o==='q'?'q (rápida)':o+' ('+rn(o)+')',estado:{done:'hecha',skip:'no hecha',merge:'repartida'}[r.st.s]||'pendiente',opciones:ok.map(x=>x+'='+rsh(x)).join('; ')+'; q=rápida sin cocinar'};if(k===t&&r.st.s!=='merge')c.ingredientes=itemsTxt(r.it);return c})}})}}
+ return{datos:r0,dias:days.map(k=>{const pl=plan(k),m=macOf(nominal(TPL(pl.type)),pl.sc);return{fecha:k,tipo:pl.type+' ('+tName(pl.type)+')',kcal:Math.round(m.k),comidas:pl.rows.map(r=>{const o=optOf(k,r.slot,r.i),ok=r.slot.o.filter(x=>okRecipe(x,k,r.slot,r.i));const c={id:r.slot.id,comida:r.slot.n,raciones:Object.entries(r.slot.ex).map(([g,v])=>fq(rnd(v*(pl.sc[g]||1),.5))+L[g]).join(' '),plato:o==='q'?'q (rápida)':o+' ('+rn(o,k,r.i)+')',estado:{done:'hecha',skip:'no hecha',merge:'repartida'}[r.st.s]||'pendiente',opciones:ok.map(x=>x+'='+rsh(x,k,r.i)).join('; ')+'; q=rápida sin cocinar'};if(k===t&&r.st.s!=='merge')c.ingredientes=itemsTxt(r.it);return c})}})}}
 function SYS(){return `Eres el coach de nutrición deportiva de la app "Plan nutricional". El plan viene de su dietista-nutricionista y usa raciones de intercambio (P proteína, H hidratos, F fruta, V verdura, L lácteo, G grasa); la app escala las cantidades a su peso y objetivo. Hoy es ${key(new Date())} (${WD[new Date().getDay()]}).
 Responde SOLO con un objeto JSON: {"respuesta":"...","cambios":[...]}.
 - respuesta: en español, cercana y breve (máximo 120 palabras), texto plano sin markdown ni emojis. Si cambias algo, dilo.
